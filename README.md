@@ -1,4 +1,4 @@
-# Getting Started with Create React App kashish patel
+# Getting Started with Create React App rutu dave
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
