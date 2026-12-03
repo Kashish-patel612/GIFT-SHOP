@@ -84,7 +84,7 @@ function Footer() {
         <div className="footer-column footer-contact">
           <h3>Get In Touch</h3>
           <p>📍 Vadodara, Gujarat, India</p>
-          <p>✉️ hello@giftora.com</p>
+          <p>✉️ rkgiftshop23@gmail.com</p>
           <p>🎁 Gifts made with love</p>
           <p>💬 We're happy to help!</p>
         </div>
