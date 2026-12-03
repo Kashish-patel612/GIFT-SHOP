@@ -1,37 +1,31 @@
 
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import "./Footer.jsx";
+import "./Footer.css";
 
 function Footer() {
   const [email, setEmail] = useState("");
 
   const handleSubscribe = (e) => {
     e.preventDefault();
-
-    if (!email.trim()) {
-      alert("Please enter your email address!");
-      return;
-    }
-
-    alert("Thank you for subscribing to RK Gift Shop!");
+    alert("Thank you for joining RK Gift Shop! 💗");
     setEmail("");
   };
 
   return (
     <footer className="rk-footer">
+
       {/* Newsletter Section */}
       <div className="footer-newsletter">
-        <div>
-          <span className="footer-small-title">A LITTLE GIFT FOR YOU</span>
-          <h2>Make Every Moment Special!</h2>
+        <div className="newsletter-text">
+          <span>✨ A SPECIAL SURPRISE FOR YOU</span>
+          <h2>Stay Connected With Love!</h2>
           <p>
-            Subscribe to our newsletter for lovely gifts, special offers
-            and exciting updates.
+            Get exclusive offers, new arrivals and beautiful gifting ideas.
           </p>
         </div>
 
-        <form onSubmit={handleSubscribe} className="newsletter-form">
+        <form onSubmit={handleSubscribe} className="newsletter-box">
           <input
             type="email"
             placeholder="Enter your email address"
@@ -39,61 +33,86 @@ function Footer() {
             onChange={(e) => setEmail(e.target.value)}
             required
           />
-          <button type="submit">Subscribe ✨</button>
+          <button type="submit">Subscribe →</button>
         </form>
       </div>
 
       {/* Main Footer */}
-      <div className="footer-main">
-        <div className="footer-about">
-          <h2 className="footer-logo">
-            RK <span>Gift Shop</span>
-          </h2>
+      <div className="footer-container">
+
+        {/* Brand */}
+        <div className="footer-brand">
+          <img src="/rk-logo.png" alt="RK Gift Shop Logo" />
+
+          <h2>RK <span>Gift Shop</span></h2>
 
           <p>
-            Every gift tells a story. Discover beautiful gifts and
-            thoughtful surprises to make your loved ones smile.
+            Beautiful gifts, wonderful memories!
+            Make every celebration extra special with
+            our unique and thoughtful gifts.
           </p>
 
           <div className="footer-social">
-            <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a>
-            <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">Facebook</a>
-            <a href="https://www.pinterest.com/" target="_blank" rel="noreferrer">Pinterest</a>
+            <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">IG</a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">FB</a>
+            <a href="https://www.pinterest.com/" target="_blank" rel="noreferrer">PI</a>
+            <a href="https://www.youtube.com/" target="_blank" rel="noreferrer">YT</a>
           </div>
         </div>
 
-        <div className="footer-links">
-          <h3>Quick Links</h3>
+        {/* Quick Links */}
+        <div className="footer-column">
+          <h3>Explore</h3>
           <Link to="/">Home</Link>
           <Link to="/about">About Us</Link>
           <Link to="/products">Our Products</Link>
-          <Link to="/services">Services</Link>
+          <Link to="/services">Our Services</Link>
           <Link to="/gallery">Gallery</Link>
-          <Link to="/contacts">Contact Us</Link>
+          <Link to="/testimonials">Testimonials</Link>
         </div>
 
-        <div className="footer-links">
+        {/* Customer Support */}
+        <div className="footer-column">
           <h3>Customer Care</h3>
           <Link to="/faqs">FAQs</Link>
-          <Link to="/contacts">Help & Support</Link>
-          <Link to="/products">Gift Collections</Link>
+          <Link to="/contacts">Contact Us</Link>
+          <Link to="/contacts">Order Support</Link>
           <Link to="/contacts">Feedback</Link>
         </div>
 
-        <div className="footer-contact">
+        {/* Contact Details */}
+        <div className="footer-column footer-contact">
           <h3>Get In Touch</h3>
           <p>📍 Vadodara, Gujarat, India</p>
           <p>✉️ hello@giftora.com</p>
           <p>🎁 Gifts made with love</p>
-          <p>💬 We're happy to help you!</p>
+          <p>💬 We're happy to help!</p>
         </div>
+
+      </div>
+
+      {/* Gift Message */}
+      <div className="footer-gift-message">
+        <span>🎀</span>
+        <p>It's not just a gift, it's a memory wrapped with love!</p>
+        <span>🎁</span>
       </div>
 
       {/* Bottom Footer */}
       <div className="footer-bottom">
-        <p>© {new Date().getFullYear()} RK Gift Shop. All Rights Reserved.</p>
-        <p>Made with 💗 for your special moments.</p>
+        <p>
+          © {new Date().getFullYear()} RK Gift Shop. All Rights Reserved.
+        </p>
+
+        <p>Designed with 💗 for beautiful moments.</p>
+
+        <div className="footer-payment">
+          <span>💳</span>
+          <span>UPI</span>
+          <span>COD</span>
+        </div>
       </div>
+
     </footer>
   );
 }
