@@ -46,11 +46,11 @@ function Contacts() {
 
             <h2>Contact Information</h2>
 
-            <p>📍 Ahmedabad, Gujarat, India</p>
+            <p>📍 VADODRA, Gujarat, India</p>
 
-            <p>📧 hello@giftora.com</p>
+            <p>📧 rkgiftshop23@gmail.com</p>
 
-            <p>📞 +91 9876543210</p>
+            <p>📞 +91 7984112928</p>
 
           </div>
 

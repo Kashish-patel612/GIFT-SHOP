@@ -1,79 +1,203 @@
 
-body {
-  font-family: Arial, sans-serif;
-  color: #382630;
-  background: #fffafa;
+/* GALLERY PAGE */
+
+.gallery-page {
+  background: #fff9fa;
+  min-height: 100vh;
 }
 
-.pink-text {
-  color: #d63384;
+.gallery-hero {
+  text-align: center;
+  padding: 90px 20px;
+  background: linear-gradient(135deg, #ffe0e8, #fff1d6);
 }
 
-.btn-pink {
-  background: #d63384;
-  color: white;
-  border: 1px solid #d63384;
-  padding: 10px 25px;
-  border-radius: 25px;
-}
-
-.btn-pink:hover {
-  background: #ad2166;
-  color: white;
-}
-
-.shop-logo {
-  width: 100px;
-  height: 80px;
-  object-fit: contain;
-}
-
-.nav-link {
-  color: #382630 !important;
+.gallery-tag {
+  display: inline-block;
+  color: #b00035;
   font-weight: bold;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
 }
 
-.nav-link:hover,
-.nav-link.active {
-  color: #d63384 !important;
+.gallery-hero h1 {
+  font-size: 48px;
+  font-weight: 800;
+  color: #8d002b;
 }
 
-.home-banner {
-  background: linear-gradient(120deg, #ffe0eb, #fff4f7);
-  padding: 70px 0;
+.gallery-hero p {
+  color: #555;
+  font-size: 18px;
+  max-width: 650px;
+  margin: 15px auto 0;
 }
 
-.home-image {
-  width: 100%;
-  height: 420px;
-  object-fit: cover;
-  border-radius: 25px;
-  box-shadow: 0 10px 25px #d6338430;
+.gallery-section {
+  padding-top: 65px;
+  padding-bottom: 60px;
 }
 
-.feature-card {
-  background: #fff0f5;
-  padding: 30px 20px;
-  border-radius: 20px;
-  height: 100%;
-  box-shadow: 0 5px 20px #00000010;
+.gallery-section h2 {
+  color: #9e0035;
+  font-weight: 750;
+}
+
+.gallery-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+.gallery-filter {
+  border: 1px solid #c90045;
+  background: white;
+  color: #a00035;
+  padding: 10px 23px;
+  border-radius: 30px;
+  font-weight: 600;
   transition: 0.3s;
 }
 
-.feature-card:hover {
-  transform: translateY(-8px);
+.gallery-filter:hover,
+.gallery-filter.active {
+  background: #b0003a;
+  color: white;
 }
 
-.cta-section {
-  background: linear-gradient(120deg, #f7c4d7, #ffe9f0);
-  padding: 60px 0;
+.gallery-card {
+  border-radius: 18px;
+  overflow: hidden;
+  background: white;
+  box-shadow: 0 5px 20px rgba(100, 0, 30, 0.12);
+  transition: 0.4s;
 }
+
+.gallery-card:hover {
+  transform: translateY(-9px);
+  box-shadow: 0 12px 28px rgba(100, 0, 30, 0.22);
+}
+
+.gallery-image {
+  height: 310px;
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s;
+}
+
+.gallery-card:hover img {
+  transform: scale(1.1);
+}
+
+.gallery-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 45px 20px 20px;
+  color: white;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
+}
+
+.gallery-overlay span {
+  font-size: 13px;
+  color: #ffd5df;
+}
+
+.gallery-overlay h4 {
+  margin: 8px 0 0;
+  font-weight: bold;
+}
+
+.gallery-bottom {
+  text-align: center;
+  background: #ffe4eb;
+  padding: 45px 15px;
+  border-radius: 20px;
+  margin-top: 65px;
+}
+
+.gallery-bottom p {
+  color: #555;
+  margin-bottom: 0;
+}
+
+@media (max-width: 576px) {
+  .gallery-hero h1 {
+    font-size: 34px;
+  }
+
+  .gallery-hero {
+    padding: 65px 15px;
+  }
+
+  .gallery-image {
+    height: 260px;
+  }
+}
+/* General CSS */
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+/* Hero Section */
+
+.hero {
+  background-color: #fff0f3;
+  padding: 70px 0;
+}
+
+.hero h1 {
+  font-size: 48px;
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+.hero p {
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.hero img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+}
+
+/* Page Title */
+
+.page-title {
+  background-color: #ffe1e8;
+  padding: 65px 15px;
+  text-align: center;
+}
+
+.page-title h1 {
+  font-size: 42px;
+  font-weight: bold;
+  color: #c0395d;
+}
+
+.page-title p {
+  font-size: 18px;
+}
+
+/* Product Cards */
 
 .product-card {
   border: none;
-  border-radius: 18px;
-  overflow: hidden;
-  box-shadow: 0 5px 20px #00000015;
   transition: 0.3s;
 }
 
@@ -81,429 +205,68 @@ body {
   transform: translateY(-8px);
 }
 
-.product-image {
-  width: 100%;
+.product-card img {
   height: 250px;
   object-fit: cover;
 }
 
-.gallery-image {
+/* Gallery */
+
+.gallery-img {
   width: 100%;
   height: 280px;
   object-fit: cover;
-  border-radius: 18px;
   transition: 0.3s;
 }
 
-.gallery-image:hover {
+.gallery-img:hover {
   transform: scale(1.04);
 }
 
-.contact-form {
-  background: #fff0f5;
-  padding: 35px;
-  border-radius: 20px;
-}
+/* CTA Section */
 
-.form-control {
-  padding: 12px;
-  border-radius: 10px;
-}
-
-.form-control:focus {
-  border-color: #d63384;
-  box-shadow: 0 0 0 0.2rem #d6338425;
-}
-
-.footer-section {
-  background: #301923;
-}
-
-.footer-link {
-  display: block;
+.cta {
+  background-color: #c0395d;
   color: white;
-  text-decoration: none;
-  margin-bottom: 10px;
 }
 
-.footer-link:hover {
-  color: #ff9fc3;
-}
-
-@media (max-width: 768px) {
-  .home-banner {
-    text-align: center;
-    padding: 40px 0;
-  }
-
-  .home-image {
-    height: 280px;
-  }
-
-  .shop-logo {
-    width: 80px;
-    height: 65px;
-  }
-
-  .gallery-image {
-    height: 230px;
-  }
-}
-
-
-/* HOME HERO */
-
-.gift-hero {
-  background: linear-gradient(120deg, #ffe0eb, #fff5f8);
-  padding: 80px 0;
-}
-
-.hero-label {
-  background: #ffffff;
-  color: #d63384;
-  padding: 12px 20px;
-  border-radius: 30px;
+.cta h2 {
+  font-size: 35px;
   font-weight: bold;
+  margin-bottom: 15px;
 }
 
-.hero-content h1 {
-  font-size: 58px;
-  font-weight: 800;
-  color: #382630;
-  margin-top: 25px;
-}
-
-.hero-content h1 span {
-  color: #d63384;
-}
-
-.hero-content p {
-  color: #68545f;
+.cta p {
   font-size: 18px;
-  line-height: 1.8;
 }
 
-.hero-image {
-  width: 100%;
-  height: 450px;
-  object-fit: cover;
-  border-radius: 30px;
-  box-shadow: 0 15px 35px #d6338430;
+/* Footer */
+
+footer {
+  margin-top: 0;
 }
 
-.gift-btn {
-  background: #d63384;
-  color: white;
-  padding: 12px 25px;
-  border-radius: 30px;
-  border: 1px solid #d63384;
-  font-weight: bold;
-}
-
-.gift-btn:hover {
-  background: #ad2166;
-  color: white;
-}
-
-.explore-btn {
-  border: 2px solid #d63384;
-  color: #d63384;
-  padding: 11px 25px;
-  border-radius: 30px;
-  margin-left: 12px;
-}
-
-.explore-btn:hover {
-  background: #d63384;
-  color: white;
-}
-
-.hero-features {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 15px;
-  font-size: 13px;
-  font-weight: bold;
-  color: #a72c66;
-}
-
-
-/* SECTION HEADING */
-
-.section-heading {
-  margin-bottom: 40px;
-}
-
-.section-heading span,
-.pink-heading {
-  color: #d63384;
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-.section-heading h2 {
-  font-size: 36px;
-  font-weight: 800;
-  margin-top: 12px;
-  color: #382630;
-}
-
-.section-heading p {
-  color: #777;
-}
-
-
-/* CATEGORY CARDS */
-
-.category-link {
+footer a {
   text-decoration: none;
-  color: inherit;
 }
 
-.category-card {
-  height: 300px;
-  position: relative;
-  overflow: hidden;
-  border-radius: 20px;
-}
-
-.category-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: 0.5s;
-}
-
-.category-card:hover img {
-  transform: scale(1.1);
-}
-
-.category-overlay {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  padding: 35px 15px 20px;
-  color: white;
-  background: linear-gradient(transparent, #301923dd);
-}
-
-.category-overlay h4 {
-  font-weight: bold;
-}
-
-.category-overlay span {
-  font-size: 13px;
-}
-
-
-/* ABOUT SECTION */
-
-.about-home {
-  background: #fff0f5;
-}
-
-.about-home-image {
-  width: 100%;
-  height: 420px;
-  object-fit: cover;
-  border-radius: 25px;
-}
-
-.about-home h2 {
-  font-size: 38px;
-  font-weight: bold;
-  margin: 20px 0;
-}
-
-.about-home h2 span {
-  color: #d63384;
-}
-
-.about-home p {
-  color: #68545f;
-  line-height: 1.8;
-}
-
-
-/* FEATURED PRODUCTS */
-
-.featured-card {
-  background: white;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 5px 25px #00000012;
-  transition: 0.3s;
-  height: 100%;
-}
-
-.featured-card:hover {
-  transform: translateY(-8px);
-}
-
-.featured-image {
-  position: relative;
-}
-
-.featured-image img {
-  width: 100%;
-  height: 280px;
-  object-fit: cover;
-}
-
-.new-badge {
-  position: absolute;
-  top: 15px;
-  left: 15px;
-  background: #d63384;
-  color: white;
-  padding: 7px 15px;
-  border-radius: 20px;
-  font-size: 12px;
-}
-
-.featured-details {
-  padding: 25px 15px;
-}
-
-.featured-details h5 {
-  font-weight: bold;
-}
-
-.featured-details h4 {
-  color: #d63384;
-  margin: 15px 0;
-}
-
-
-/* SPECIAL OFFER */
-
-.special-offer {
-  background: linear-gradient(120deg, #d63384, #a81d61);
-  color: white;
-  padding: 75px 15px;
-}
-
-.special-offer span {
-  font-weight: bold;
-  letter-spacing: 2px;
-}
-
-.special-offer h2 {
-  font-size: 40px;
-  font-weight: bold;
-  margin: 20px 0;
-}
-
-.offer-btn {
-  background: white;
-  color: #d63384;
-  padding: 13px 28px;
-  border-radius: 30px;
-  font-weight: bold;
-  margin-top: 15px;
-}
-
-.offer-btn:hover {
-  background: #ffe0eb;
-  color: #a81d61;
-}
-
-
-/* WHY CHOOSE US */
-
-.why-card {
-  background: #fff0f5;
-  text-align: center;
-  padding: 35px 20px;
-  border-radius: 20px;
-  height: 100%;
-  transition: 0.3s;
-}
-
-.why-card:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 10px 25px #d6338420;
-}
-
-.why-card h1 {
-  font-size: 50px;
-  margin-bottom: 20px;
-}
-
-.why-card h4 {
-  font-weight: bold;
-}
-
-.why-card p {
-  color: #777;
-}
-
-
-/* TESTIMONIALS */
-
-.testimonial-home {
-  background: #fff5f8;
-}
-
-.review-card {
-  background: white;
-  border-radius: 20px;
-  padding: 30px;
-  height: 100%;
-  box-shadow: 0 5px 20px #00000010;
-}
-
-.review-card h4 {
-  color: #e7ad39;
-}
-
-.review-card h5 {
-  color: #d63384;
-  font-weight: bold;
-}
-
-
-/* MOBILE RESPONSIVE */
+/* Responsive */
 
 @media (max-width: 768px) {
-
-  .gift-hero {
-    padding: 45px 0;
-    text-align: center;
+  .hero h1 {
+    font-size: 32px;
   }
 
-  .hero-content h1 {
-    font-size: 39px;
-  }
-
-  .hero-image {
+  .hero img {
     height: 280px;
-    margin-top: 25px;
+    margin-top: 30px;
   }
 
-  .hero-features {
-    justify-content: center;
+  .page-title h1 {
+    font-size: 32px;
   }
 
-  .section-heading h2 {
-    font-size: 28px;
+  .cta h2 {
+    font-size: 27px;
   }
-
-  .about-home-image {
-    height: 280px;
-  }
-
-  .about-home h2 {
-    font-size: 30px;
-  }
-
-  .special-offer h2 {
-    font-size: 30px;
-  }
-
-  .category-card {
-    height: 250px;
-  }
-
 }

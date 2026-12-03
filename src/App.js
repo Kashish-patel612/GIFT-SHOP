@@ -4,6 +4,8 @@ import { Routes, Route } from "react-router-dom";
 
 import Header from "./Components/Header";
 import Footer from "./Components/Footer";
+import CTA from "./Components/CTA";
+import FAQs from "./Components/FAQs";
 
 import Home from "./Pages/Home";
 import About from "./Pages/About";
@@ -27,9 +29,11 @@ function App() {
         <Route path="/services" element={<Services />} />
         <Route path="/gallery" element={<Gallery />} />
         <Route path="/testimonials" element={<Testimonials />} />
-        <Route path="/contacts" element={<Contacts />} />
+        <Route path="/contact" element={<Contacts />} />
       </Routes>
 
+      <CTA />
+      <FAQs />
       <Footer />
     </>
   );
