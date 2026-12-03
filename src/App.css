@@ -1,38 +1,151 @@
-.App {
-  text-align: center;
+
+body {
+  font-family: Arial, sans-serif;
+  color: #382630;
+  background: #fffafa;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.pink-text {
+  color: #d63384;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+.btn-pink {
+  background: #d63384;
+  color: white;
+  border: 1px solid #d63384;
+  padding: 10px 25px;
+  border-radius: 25px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
+.btn-pink:hover {
+  background: #ad2166;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.shop-logo {
+  width: 100px;
+  height: 80px;
+  object-fit: contain;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.nav-link {
+  color: #382630 !important;
+  font-weight: bold;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #d63384 !important;
+}
+
+.home-banner {
+  background: linear-gradient(120deg, #ffe0eb, #fff4f7);
+  padding: 70px 0;
+}
+
+.home-image {
+  width: 100%;
+  height: 420px;
+  object-fit: cover;
+  border-radius: 25px;
+  box-shadow: 0 10px 25px #d6338430;
+}
+
+.feature-card {
+  background: #fff0f5;
+  padding: 30px 20px;
+  border-radius: 20px;
+  height: 100%;
+  box-shadow: 0 5px 20px #00000010;
+  transition: 0.3s;
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+}
+
+.cta-section {
+  background: linear-gradient(120deg, #f7c4d7, #ffe9f0);
+  padding: 60px 0;
+}
+
+.product-card {
+  border: none;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 5px 20px #00000015;
+  transition: 0.3s;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+}
+
+.product-image {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+}
+
+.gallery-image {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 18px;
+  transition: 0.3s;
+}
+
+.gallery-image:hover {
+  transform: scale(1.04);
+}
+
+.contact-form {
+  background: #fff0f5;
+  padding: 35px;
+  border-radius: 20px;
+}
+
+.form-control {
+  padding: 12px;
+  border-radius: 10px;
+}
+
+.form-control:focus {
+  border-color: #d63384;
+  box-shadow: 0 0 0 0.2rem #d6338425;
+}
+
+.footer-section {
+  background: #301923;
+}
+
+.footer-link {
+  display: block;
+  color: white;
+  text-decoration: none;
+  margin-bottom: 10px;
+}
+
+.footer-link:hover {
+  color: #ff9fc3;
+}
+
+@media (max-width: 768px) {
+  .home-banner {
+    text-align: center;
+    padding: 40px 0;
   }
-  to {
-    transform: rotate(360deg);
+
+  .home-image {
+    height: 280px;
+  }
+
+  .shop-logo {
+    width: 80px;
+    height: 65px;
+  }
+
+  .gallery-image {
+    height: 230px;
   }
 }
