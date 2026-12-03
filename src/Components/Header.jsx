@@ -6,7 +6,7 @@ function Header() {
       <div className="container">
 
         <Link className="navbar-brand fw-bold text-danger fs-3" to="/">
-          🎁 Giftora
+          🎁 RK GIFT SHOP
         </Link>
 
         <button
