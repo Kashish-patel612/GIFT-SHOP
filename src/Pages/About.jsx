@@ -1,41 +1,46 @@
-
-import React from "react";
+import { Link } from "react-router-dom";
 
 function About() {
   return (
-    <section className="container py-5">
-      <div className="text-center mb-5">
-        <h1 className="pink-text">About RK Gift Shop</h1>
-        <p>We make your special moments more beautiful.</p>
+    <>
+      <div className="page-title">
+        <h1>About Us</h1>
+        <p>Know More About Giftora</p>
       </div>
 
-      <div className="row align-items-center">
+      <section className="container py-5">
+        <div className="row align-items-center">
 
-        <div className="col-md-6">
-          <img
-            src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=900"
-            alt="Gift collection"
-            className="img-fluid rounded-4 shadow"
-          />
+          <div className="col-md-6">
+            <img
+              src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=800"
+              className="img-fluid rounded"
+              alt="Beautiful gifts"
+            />
+          </div>
+
+          <div className="col-md-6">
+            <h2>Welcome To Giftora</h2>
+
+            <p>
+              Giftora is your perfect destination for beautiful
+              and creative gifts.
+            </p>
+
+            <p>
+              We provide birthday gifts, anniversary gifts,
+              personalized gifts and many more products.
+              Our mission is to make every celebration special.
+            </p>
+
+            <Link to="/products" className="btn btn-danger">
+              View Products
+            </Link>
+          </div>
+
         </div>
-
-        <div className="col-md-6 mt-4">
-          <h2>Gifts Made With Love 💗</h2>
-
-          <p>
-            Welcome to RK Gift Shop. We provide beautiful,
-            creative and unique gifts for your loved ones.
-          </p>
-
-          <h4>Our Mission</h4>
-          <p>To spread happiness through thoughtful gifting.</p>
-
-          <h4>Our Vision</h4>
-          <p>To make every celebration unforgettable.</p>
-        </div>
-
-      </div>
-    </section>
+      </section>
+    </>
   );
 }
 

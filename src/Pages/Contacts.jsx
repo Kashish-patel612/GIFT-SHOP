@@ -1,28 +1,29 @@
-
-import React, { useState } from "react";
+import { useState } from "react";
 
 function Contacts() {
-  const [formData, setFormData] = useState({
+
+  const [form, setForm] = useState({
     name: "",
     email: "",
     phone: "",
     message: ""
   });
 
-  const [success, setSuccess] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
 
   const handleChange = (e) => {
-    setFormData({
-      ...formData,
+    setForm({
+      ...form,
       [e.target.name]: e.target.value
     });
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setSuccess(true);
 
-    setFormData({
+    setSubmitted(true);
+
+    setForm({
       name: "",
       email: "",
       phone: "",
@@ -31,67 +32,92 @@ function Contacts() {
   };
 
   return (
-    <section className="container py-5">
-      <h1 className="text-center pink-text mb-4">
-        Contact Us 💗
-      </h1>
-
-      <div className="col-md-7 mx-auto">
-        <form className="contact-form" onSubmit={handleSubmit}>
-
-          <input
-            type="text"
-            name="name"
-            className="form-control mb-3"
-            placeholder="Enter Your Name"
-            value={formData.name}
-            onChange={handleChange}
-            required
-          />
-
-          <input
-            type="email"
-            name="email"
-            className="form-control mb-3"
-            placeholder="Enter Your Email"
-            value={formData.email}
-            onChange={handleChange}
-            required
-          />
-
-          <input
-            type="tel"
-            name="phone"
-            className="form-control mb-3"
-            placeholder="Enter Your Phone Number"
-            value={formData.phone}
-            onChange={handleChange}
-            required
-          />
-
-          <textarea
-            name="message"
-            className="form-control mb-3"
-            rows="5"
-            placeholder="Enter Your Message"
-            value={formData.message}
-            onChange={handleChange}
-            required
-          />
-
-          <button type="submit" className="btn btn-pink w-100">
-            Send Message
-          </button>
-
-          {success && (
-            <div className="alert alert-success mt-3">
-              Thank you! Your message has been submitted.
-            </div>
-          )}
-
-        </form>
+    <>
+      <div className="page-title">
+        <h1>Contact Us</h1>
+        <p>Get In Touch With Us</p>
       </div>
-    </section>
+
+      <div className="container py-5">
+
+        <div className="row">
+
+          <div className="col-md-5">
+
+            <h2>Contact Information</h2>
+
+            <p>📍 Ahmedabad, Gujarat, India</p>
+
+            <p>📧 hello@giftora.com</p>
+
+            <p>📞 +91 9876543210</p>
+
+          </div>
+
+          <div className="col-md-7">
+
+            <h2>Send Us A Message</h2>
+
+            {submitted && (
+              <div className="alert alert-success">
+                Thank you! Your message has been submitted.
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit}>
+
+              <input
+                type="text"
+                name="name"
+                placeholder="Enter Your Name"
+                className="form-control mb-3"
+                value={form.name}
+                onChange={handleChange}
+                required
+              />
+
+              <input
+                type="email"
+                name="email"
+                placeholder="Enter Your Email"
+                className="form-control mb-3"
+                value={form.email}
+                onChange={handleChange}
+                required
+              />
+
+              <input
+                type="tel"
+                name="phone"
+                placeholder="Enter Your Phone"
+                className="form-control mb-3"
+                value={form.phone}
+                onChange={handleChange}
+                required
+              />
+
+              <textarea
+                name="message"
+                placeholder="Enter Your Message"
+                className="form-control mb-3"
+                rows="5"
+                value={form.message}
+                onChange={handleChange}
+                required
+              />
+
+              <button className="btn btn-danger" type="submit">
+                Submit
+              </button>
+
+            </form>
+
+          </div>
+
+        </div>
+
+      </div>
+    </>
   );
 }
 

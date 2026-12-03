@@ -1,18 +1,12 @@
-
-import React from "react";
-import { Link, NavLink } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 function Header() {
   return (
-    <nav className="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+    <nav className="navbar navbar-expand-lg navbar-light bg-white shadow sticky-top">
       <div className="container">
 
-        <Link to="/" className="navbar-brand">
-          <img
-            src="/rk-logo.png"
-            alt="RK Gift Shop"
-            className="shop-logo"
-          />
+        <Link className="navbar-brand fw-bold text-danger fs-3" to="/">
+          🎁 Giftora
         </Link>
 
         <button
@@ -25,34 +19,41 @@ function Header() {
         </button>
 
         <div className="collapse navbar-collapse" id="navbarMenu">
+
           <ul className="navbar-nav ms-auto">
 
-            {[
-              ["Home", "/"],
-              ["About", "/about"],
-              ["Products", "/products"],
-              ["Services", "/services"],
-              ["Gallery", "/gallery"],
-              ["Testimonials", "/testimonials"],
-              ["Contact", "/contacts"]
-            ].map(([name, path]) => (
-              <li className="nav-item" key={path}>
-                <NavLink
-                  to={path}
-                  end={path === "/"}
-                  className={({ isActive }) =>
-                    `nav-link ${isActive ? "active" : ""}`
-                  }
-                >
-                  {name}
-                </NavLink>
-              </li>
-            ))}
+            <li className="nav-item">
+              <Link className="nav-link" to="/">Home</Link>
+            </li>
+
+            <li className="nav-item">
+              <Link className="nav-link" to="/about">About</Link>
+            </li>
+
+            <li className="nav-item">
+              <Link className="nav-link" to="/products">Products</Link>
+            </li>
+
+            <li className="nav-item">
+              <Link className="nav-link" to="/services">Services</Link>
+            </li>
+
+            <li className="nav-item">
+              <Link className="nav-link" to="/gallery">Gallery</Link>
+            </li>
+
+            <li className="nav-item">
+              <Link className="nav-link" to="/testimonials">Testimonials</Link>
+            </li>
+
+            <li className="nav-item">
+              <Link className="nav-link" to="/contact">Contact</Link>
+            </li>
 
           </ul>
 
-          <Link to="/products" className="btn btn-pink ms-lg-3">
-            Shop Now
+          <Link to="/contact" className="btn btn-danger ms-lg-3">
+            Order Now
           </Link>
 
         </div>
