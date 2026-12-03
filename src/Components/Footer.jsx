@@ -1,53 +1,98 @@
 
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import "./Footer.jsx";
 
 function Footer() {
+  const [email, setEmail] = useState("");
+
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+
+    if (!email.trim()) {
+      alert("Please enter your email address!");
+      return;
+    }
+
+    alert("Thank you for subscribing to RK Gift Shop!");
+    setEmail("");
+  };
+
   return (
-    <footer className="footer-section text-white pt-5 pb-3">
-      <div className="container">
-        <div className="row">
-
-          <div className="col-md-4 mb-4">
-            <h3 className="text-warning">RK Gift Shop 🎁</h3>
-            <p>
-              Make every moment special with beautiful gifts.
-              Spread love and happiness.
-            </p>
-          </div>
-
-          <div className="col-md-2 mb-4">
-            <h5>Quick Links</h5>
-            <Link to="/" className="footer-link">Home</Link>
-            <Link to="/about" className="footer-link">About</Link>
-            <Link to="/products" className="footer-link">Products</Link>
-            <Link to="/gallery" className="footer-link">Gallery</Link>
-            <Link to="/contacts" className="footer-link">Contact</Link>
-          </div>
-
-          <div className="col-md-3 mb-4">
-            <h5>Our Services</h5>
-            <p>Birthday Gifts</p>
-            <p>Anniversary Gifts</p>
-            <p>Gift Hampers</p>
-            <p>Gift Wrapping</p>
-          </div>
-
-          <div className="col-md-3 mb-4">
-            <h5>Contact Us</h5>
-            <p>hello@giftora.com</p>
-            <p>+91 98765 43210</p>
-            <p>Vadodara, Gujarat</p>
-          </div>
-
+    <footer className="rk-footer">
+      {/* Newsletter Section */}
+      <div className="footer-newsletter">
+        <div>
+          <span className="footer-small-title">A LITTLE GIFT FOR YOU</span>
+          <h2>Make Every Moment Special!</h2>
+          <p>
+            Subscribe to our newsletter for lovely gifts, special offers
+            and exciting updates.
+          </p>
         </div>
 
-        <hr />
+        <form onSubmit={handleSubscribe} className="newsletter-form">
+          <input
+            type="email"
+            placeholder="Enter your email address"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+          <button type="submit">Subscribe ✨</button>
+        </form>
+      </div>
 
-        <p className="text-center mb-0">
-          © 2026 RK Gift Shop. All Rights Reserved.
-        </p>
+      {/* Main Footer */}
+      <div className="footer-main">
+        <div className="footer-about">
+          <h2 className="footer-logo">
+            RK <span>Gift Shop</span>
+          </h2>
 
+          <p>
+            Every gift tells a story. Discover beautiful gifts and
+            thoughtful surprises to make your loved ones smile.
+          </p>
+
+          <div className="footer-social">
+            <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">Facebook</a>
+            <a href="https://www.pinterest.com/" target="_blank" rel="noreferrer">Pinterest</a>
+          </div>
+        </div>
+
+        <div className="footer-links">
+          <h3>Quick Links</h3>
+          <Link to="/">Home</Link>
+          <Link to="/about">About Us</Link>
+          <Link to="/products">Our Products</Link>
+          <Link to="/services">Services</Link>
+          <Link to="/gallery">Gallery</Link>
+          <Link to="/contacts">Contact Us</Link>
+        </div>
+
+        <div className="footer-links">
+          <h3>Customer Care</h3>
+          <Link to="/faqs">FAQs</Link>
+          <Link to="/contacts">Help & Support</Link>
+          <Link to="/products">Gift Collections</Link>
+          <Link to="/contacts">Feedback</Link>
+        </div>
+
+        <div className="footer-contact">
+          <h3>Get In Touch</h3>
+          <p>📍 Vadodara, Gujarat, India</p>
+          <p>✉️ hello@giftora.com</p>
+          <p>🎁 Gifts made with love</p>
+          <p>💬 We're happy to help you!</p>
+        </div>
+      </div>
+
+      {/* Bottom Footer */}
+      <div className="footer-bottom">
+        <p>© {new Date().getFullYear()} RK Gift Shop. All Rights Reserved.</p>
+        <p>Made with 💗 for your special moments.</p>
       </div>
     </footer>
   );
