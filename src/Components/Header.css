@@ -1,22 +1,74 @@
-
-.header-navbar {
-  background: linear-gradient(135deg, #e75480, #9c285e);
-  padding: 15px 0;
+.rk-navbar {
+  background: #fff8fc;
+  padding: 12px 0;
+  box-shadow: 0 3px 15px rgba(100, 30, 70, 0.08);
+  z-index: 1000;
 }
 
-.header-navbar .navbar-brand {
-  color: white;
+.rk-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.rk-logo {
+  font-size: 36px;
+}
+
+.rk-name {
+  color: #d6336c;
   font-size: 25px;
-  font-weight: bold;
+  font-weight: 800;
+  letter-spacing: 1px;
 }
 
-.header-navbar .nav-link {
-  color: white !important;
+.rk-name span {
+  color: #54203d;
+}
+
+.rk-navbar .nav-link {
+  color: #54203d !important;
+  font-size: 15px;
   font-weight: 600;
   margin: 0 8px;
   transition: 0.3s;
 }
 
-.header-navbar .nav-link:hover {
-  color: #ffd700 !important;
+.rk-navbar .nav-link:hover {
+  color: #d6336c !important;
+}
+
+.rk-contact-btn {
+  background: linear-gradient(135deg, #e83e75, #b52b65);
+  color: white;
+  padding: 10px 22px;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.rk-contact-btn:hover {
+  background: #54203d;
+  color: white;
+  transform: translateY(-2px);
+}
+
+.rk-navbar .navbar-toggler {
+  border-color: #d6336c;
+}
+
+@media (max-width: 991px) {
+  .rk-navbar .navbar-nav {
+    align-items: flex-start !important;
+    padding-top: 15px;
+  }
+
+  .rk-navbar .nav-link {
+    padding: 10px 0;
+  }
+
+  .rk-contact-btn {
+    margin-top: 10px;
+  }
 }
