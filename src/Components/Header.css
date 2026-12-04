@@ -1,0 +1,22 @@
+
+.header-navbar {
+  background: linear-gradient(135deg, #e75480, #9c285e);
+  padding: 15px 0;
+}
+
+.header-navbar .navbar-brand {
+  color: white;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+.header-navbar .nav-link {
+  color: white !important;
+  font-weight: 600;
+  margin: 0 8px;
+  transition: 0.3s;
+}
+
+.header-navbar .nav-link:hover {
+  color: #ffd700 !important;
+}
