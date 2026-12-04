@@ -1,0 +1,129 @@
+
+/* GOOGLE FONT */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+/* GLOBAL RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #fffafd;
+  color: #49223a;
+  overflow-x: hidden;
+}
+
+/* ROOT */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* HEADINGS */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  color: #49223a;
+}
+
+/* LINKS */
+a {
+  text-decoration: none;
+  transition: 0.3s ease;
+}
+
+/* IMAGES */
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* BUTTONS */
+button {
+  font-family: 'Poppins', sans-serif;
+  cursor: pointer;
+}
+
+/* COMMON SECTION SPACING */
+section {
+  position: relative;
+}
+
+/* SELECTION COLOR */
+::selection {
+  background: #e9a8c5;
+  color: white;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #fff0f6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #bd477b;
+  border-radius: 20px;
+}
+
+/* COMMON COLORS */
+:root {
+  --rk-pink: #b64279;
+  --rk-dark: #49223a;
+  --rk-light-pink: #fff0f6;
+  --rk-gold: #e8bd66;
+  --rk-text: #806477;
+  --rk-white: #ffffff;
+}
+
+/* COMMON BUTTON */
+.rk-common-btn {
+  background: var(--rk-pink);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.rk-common-btn:hover {
+  background: var(--rk-dark);
+  color: white;
+  transform: translateY(-3px);
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  body {
+    font-size: 14px;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
+  h2 {
+    font-size: 27px;
+  }
+}

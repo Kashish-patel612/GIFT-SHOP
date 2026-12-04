@@ -1,0 +1,220 @@
+
+.rk-cta-section {
+  padding: 90px 0;
+  margin: 50px 0;
+  overflow: hidden;
+  background: linear-gradient(120deg, #fff0f5, #ffe0eb, #fff7e8);
+  border-radius: 25px;
+}
+
+.cta-badge {
+  display: inline-block;
+  background: #fff;
+  color: #c04478;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: 0 5px 15px rgba(150, 50, 90, 0.1);
+}
+
+.cta-title {
+  font-size: clamp(34px, 5vw, 55px);
+  font-weight: 800;
+  color: #54203d;
+  line-height: 1.2;
+  margin-top: 25px;
+}
+
+.cta-title span {
+  display: block;
+  color: #d34f87;
+}
+
+.cta-description {
+  color: #705565;
+  font-size: 16px;
+  line-height: 1.9;
+  max-width: 570px;
+  margin: 20px 0;
+}
+
+.cta-offer {
+  color: #9b6820;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+.cta-offer span {
+  font-size: 22px;
+  margin-right: 8px;
+}
+
+.cta-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.cta-shop-btn {
+  background: linear-gradient(135deg, #d34f87, #a92f69);
+  color: #fff;
+  border: none;
+  padding: 14px 30px;
+  border-radius: 30px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.cta-shop-btn:hover {
+  color: #fff;
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(180, 45, 105, 0.3);
+}
+
+.cta-shop-btn span {
+  margin-left: 10px;
+}
+
+.cta-contact-btn {
+  border: 2px solid #c04478;
+  color: #a92f69;
+  padding: 12px 28px;
+  border-radius: 30px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.cta-contact-btn:hover {
+  background: #c04478;
+  color: #fff;
+}
+
+.cta-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 30px;
+  color: #76536a;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cta-image-box {
+  position: relative;
+  max-width: 390px;
+  margin: auto;
+  padding: 15px;
+}
+
+.cta-circle {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  background: linear-gradient(135deg, #f5c66b, #f4a7c5);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.cta-image {
+  position: relative;
+  width: 100%;
+  height: 350px;
+  object-fit: cover;
+  border-radius: 180px 180px 30px 30px;
+  border: 8px solid #fff;
+  box-shadow: 0 15px 35px rgba(90, 35, 65, 0.2);
+}
+
+.cta-floating-card {
+  position: absolute;
+  bottom: 35px;
+  left: -35px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  padding: 13px 18px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(70, 30, 55, 0.15);
+  text-align: left;
+  animation: ctaFloat 3s ease-in-out infinite;
+}
+
+.cta-floating-card > span {
+  font-size: 30px;
+}
+
+.cta-floating-card strong {
+  display: block;
+  color: #642447;
+  font-size: 13px;
+}
+
+.cta-floating-card small {
+  color: #9a7187;
+  font-size: 11px;
+}
+
+.cta-star {
+  position: absolute;
+  top: 15px;
+  right: 5px;
+  color: #d49a35;
+  font-size: 40px;
+}
+
+.cta-heart {
+  position: absolute;
+  top: 90px;
+  left: 0;
+  color: #d34f87;
+  font-size: 45px;
+}
+
+@keyframes ctaFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@media (max-width: 991px) {
+  .rk-cta-section {
+    padding: 60px 0;
+  }
+
+  .cta-image-box {
+    margin-top: 25px;
+  }
+
+  .cta-floating-card {
+    left: 0;
+  }
+}
+
+@media (max-width: 576px) {
+  .rk-cta-section {
+    margin: 25px 0;
+    padding: 45px 0;
+  }
+
+  .cta-image {
+    height: 280px;
+  }
+
+  .cta-circle {
+    width: 250px;
+    height: 250px;
+  }
+
+  .cta-features {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
