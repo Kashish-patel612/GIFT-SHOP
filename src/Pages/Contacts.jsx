@@ -23,13 +23,13 @@ function Contact() {
 
           <div className="contact-info">
             <h5>📍 Our Location</h5>
-            <p>Ahmedabad, Gujarat, India</p>
+            <p>VADODRA, Gujarat, India</p>
 
             <h5>📧 Email Address</h5>
-            <p>giftbloom@example.com</p>
+            <p>rkgiftshop625@gmail.com</p>
 
             <h5>📞 Phone Number</h5>
-            <p>+91 98765 43210</p>
+            <p>+91 79841174140</p>
 
             <h5>⏰ Working Hours</h5>
             <p>Monday - Saturday: 10 AM - 7 PM</p>
