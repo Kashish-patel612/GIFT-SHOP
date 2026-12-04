@@ -54,15 +54,15 @@ function Footer() {
             <h5 className="footer-heading">Get In Touch</h5>
             <p className="footer-contact">
               <strong>Address:</strong><br />
-              Your Shop Address, India
+              Vadodara, Gujarat, India 
             </p>
             <p className="footer-contact">
               <strong>Email:</strong><br />
-              hello@rkgiftshop.com
+              rkgiftshop625@gmail.com
             </p>
             <p className="footer-contact">
               <strong>Phone:</strong><br />
-              +91 98765 43210
+              +91 79841174140
             </p>
           </div>
 
