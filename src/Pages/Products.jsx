@@ -1,5 +1,6 @@
 
 import React, { useState } from "react";
+import "./Products.css";
 
 const products = [
   {
@@ -7,7 +8,7 @@ const products = [
     name: "Luxury Gift Box",
     category: "Gift Box",
     price: 899,
-    image: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=600"
+    image: "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=600"
   },
   {
     id: 2,

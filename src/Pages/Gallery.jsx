@@ -1,5 +1,6 @@
 
 import React from "react";
+import "./Gallery.css";
 
 const galleryImages = [
   {
@@ -8,15 +9,15 @@ const galleryImages = [
   },
   {
     image: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800",
-    title: "Flowers For Someone Special"
+    title: "Flower Collection"
   },
   {
     image: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800",
-    title: "Birthday Celebrations"
+    title: "Birthday Surprises"
   },
   {
     image: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=800",
-    title: "Luxury Gift Collection"
+    title: "Luxury Gifts"
   },
   {
     image: "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=800",
@@ -24,7 +25,7 @@ const galleryImages = [
   },
   {
     image: "https://images.unsplash.com/photo-1548907040-4d42a3f7e5c4?w=800",
-    title: "Sweet Chocolate Gifts"
+    title: "Chocolate Gifts"
   },
   {
     image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=800",
@@ -49,11 +50,14 @@ function Gallery() {
       <div className="gallery-grid">
         {galleryImages.map((item, index) => (
           <div className="gallery-card" key={index}>
+
             <img src={item.image} alt={item.title} />
+
             <div className="gallery-overlay">
               <h3>{item.title}</h3>
               <span>Made With Love ♡</span>
             </div>
+
           </div>
         ))}
       </div>
