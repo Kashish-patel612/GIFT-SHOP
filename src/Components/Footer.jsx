@@ -53,8 +53,8 @@ function Footer() {
           <div className="col-md-4">
             <h5 className="text-warning fw-bold">Contact Us</h5>
 
-            <p><i className="bi bi-geo-alt-fill"></i> Vadodara, Gujarat</p>
-            <p><i className="bi bi-envelope-fill"></i> hello@giftora.com</p>
+            <p><i className="bi bi-geo-alt-fill"></i> Vadoodara, Gujarat, India</p>
+            <p><i className="bi bi-envelope-fill"></i> rkgiftshop625@gmail.com</p>
             <p><i className="bi bi-gift-fill"></i> Gifts Made With Love</p>
           </div>
 
