@@ -31,13 +31,17 @@ const products = [
     price: 749,
     image: "https://images.unsplash.com/photo-1559454403-b8fb88521f11?w=600"
   },
-  {
-    id: 5,
-    name: "Chocolate Hamper",
-    category: "Gift Box",
-    price: 499,
-    image: "https://images.unsplash.com/photo-1548907040-4d42a3f7e5c4?w=600"
-  },
+  
+
+{
+  id: 5,
+  name: "Chocolate Hamper",
+  category: "Gift Box",
+  price: 499,
+  image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600"
+},
+
+ 
   {
     id: 6,
     name: "Love Special Gift",
