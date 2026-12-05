@@ -6,7 +6,7 @@ function About() {
     <div className="container py-5">
       <div className="text-center mb-5">
         <span className="section-tag">OUR STORY</span>
-        <h1 className="section-title">About GiftBloom</h1>
+        <h1 className="section-title">About  RK Gift Shop</h1>
         <p>We believe every gift carries a beautiful emotion.</p>
       </div>
 
@@ -21,7 +21,7 @@ function About() {
         <div className="col-md-6">
           <h2>Making Every Celebration Memorable</h2>
           <p>
-            Welcome to GiftBloom! We are passionate about making
+            Welcome to RKgift shop! We are passionate about making
             special moments more beautiful with thoughtful gifts.
           </p>
           <p>
