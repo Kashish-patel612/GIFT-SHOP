@@ -1,38 +1,63 @@
 
 import React from "react";
 
-function Gallery() {
-  const images = [
-    "photo-1513201099705-a9746e1e201f",
-    "photo-1549465220-1a8b9238cd48",
-    "photo-1490750967868-88aa4486c946",
-    "photo-1513883049090-d0b7439799bf",
-    "photo-1548907040-4d42c5c7b0d5",
-    "photo-1559454403-b8fb88521f11",
-    "photo-1513364776144-60967b0f800f",
-    "photo-1513519245088-0e12902e5a38"
-  ];
+const galleryImages = [
+  {
+    image: "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=800",
+    title: "Beautiful Gift Boxes"
+  },
+  {
+    image: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800",
+    title: "Flowers For Someone Special"
+  },
+  {
+    image: "https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=800",
+    title: "Birthday Celebrations"
+  },
+  {
+    image: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=800",
+    title: "Luxury Gift Collection"
+  },
+  {
+    image: "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=800",
+    title: "Love And Flowers"
+  },
+  {
+    image: "https://images.unsplash.com/photo-1548907040-4d42a3f7e5c4?w=800",
+    title: "Sweet Chocolate Gifts"
+  },
+  {
+    image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=800",
+    title: "Special Surprises"
+  },
+  {
+    image: "https://images.unsplash.com/photo-1542038784456-1ea8e935640e?w=800",
+    title: "Creative Gift Ideas"
+  }
+];
 
+function Gallery() {
   return (
-    <section className="container py-5">
-      <div className="text-center mb-5">
-        <span className="section-tag">OUR MEMORIES</span>
-        <h1 className="section-title">Gift Gallery</h1>
-        <p>A little collection of happiness and creativity.</p>
+    <section className="gallery-section">
+
+      <div className="section-heading">
+        <span>✿ OUR HAPPY MOMENTS ✿</span>
+        <h1>Our Creative Gallery</h1>
+        <p>Little gifts, big happiness and beautiful memories.</p>
       </div>
 
-      <div className="row g-4">
-        {images.map((img, i) => (
-          <div className="col-6 col-md-4 col-lg-3" key={i}>
-            <div className="gallery-item">
-              <img
-                src={`https://images.unsplash.com/${img}?w=600`}
-                alt={`Gift gallery ${i + 1}`}
-              />
+      <div className="gallery-grid">
+        {galleryImages.map((item, index) => (
+          <div className="gallery-card" key={index}>
+            <img src={item.image} alt={item.title} />
+            <div className="gallery-overlay">
+              <h3>{item.title}</h3>
+              <span>Made With Love ♡</span>
             </div>
           </div>
         ))}
       </div>
+
     </section>
   );
 }
