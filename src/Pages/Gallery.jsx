@@ -23,10 +23,12 @@ const galleryImages = [
     image: "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=800",
     title: "Love And Flowers"
   },
-  {
-    image: "https://images.unsplash.com/photo-1548907040-4d42a3f7e5c4?w=800",
-    title: "Chocolate Gifts"
-  },
+  
+    {
+  image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=800",
+  title: "Chocolate Hamper"
+},
+  
   {
     image: "https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=800",
     title: "Special Surprises"
