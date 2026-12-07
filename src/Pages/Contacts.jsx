@@ -1,69 +1,163 @@
-import React from "react";
+
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import "./Contacts.css";
 
 function Contact() {
+  const navigate = useNavigate();
+
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    subject: "",
+    message: ""
+  });
+
+  const [success, setSuccess] = useState("");
+
+  const handleChange = (e) => {
+    setFormData({
+      ...formData,
+      [e.target.name]: e.target.value
+    });
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert("Thank you! Your message has been submitted.");
-    e.target.reset();
+
+    setSuccess("Thank you! Your message has been submitted successfully.");
+
+    setFormData({
+      name: "",
+      email: "",
+      phone: "",
+      subject: "",
+      message: ""
+    });
   };
 
   return (
-    <section className="container py-5">
-      <div className="text-center mb-5">
-        <span className="section-tag">GET IN TOUCH</span>
-        <h1 className="section-title">Contact Us</h1>
-        <p>We would love to hear from you!</p>
-      </div>
+    <div className="contact-page">
+      <div className="container py-5">
 
-      <div className="row g-5">
-        <div className="col-md-5">
-          <h2>Let's Talk About Gifts!</h2>
-          <p>Have questions or need help choosing a gift? Contact our team.</p>
+        <div className="text-center mb-5">
+          <h1 className="contact-title">Contact Us</h1>
+          <p className="text-muted">
+            Have questions? We would love to hear from you!
+          </p>
+        </div>
 
-          <div className="contact-info">
-            <h5>📍 Our Location</h5>
-            <p> Vadodara, Gujarat, India</p>
+        <div className="row justify-content-center">
 
-            <h5>📧 Email Address</h5>
-            <p>rkgiftshop625@gmail.com</p>
+          <div className="col-lg-8">
+            <div className="contact-card">
 
-            <h5>📞 Phone Number</h5>
-            <p>+91 7984117414</p>
+              <h3 className="text-center mb-4">
+                Get In Touch 💌
+              </h3>
 
-            <h5>⏰ Working Hours</h5>
-            <p>Monday - Saturday: 10 AM - 7 PM</p>
+              {success && (
+                <div className="alert alert-success">
+                  {success}
+                </div>
+              )}
+
+              <form onSubmit={handleSubmit}>
+
+                <div className="row">
+
+                  <div className="col-md-6 mb-3">
+                    <label className="form-label">Full Name</label>
+                    <input
+                      type="text"
+                      name="name"
+                      className="form-control"
+                      placeholder="Enter your name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      required
+                    />
+                  </div>
+
+                  <div className="col-md-6 mb-3">
+                    <label className="form-label">Email Address</label>
+                    <input
+                      type="email"
+                      name="email"
+                      className="form-control"
+                      placeholder="Enter your email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      required
+                    />
+                  </div>
+
+                  <div className="col-md-6 mb-3">
+                    <label className="form-label">Phone Number</label>
+                    <input
+                      type="tel"
+                      name="phone"
+                      className="form-control"
+                      placeholder="Enter phone number"
+                      value={formData.phone}
+                      onChange={handleChange}
+                      required
+                    />
+                  </div>
+
+                  <div className="col-md-6 mb-3">
+                    <label className="form-label">Subject</label>
+                    <input
+                      type="text"
+                      name="subject"
+                      className="form-control"
+                      placeholder="Enter subject"
+                      value={formData.subject}
+                      onChange={handleChange}
+                      required
+                    />
+                  </div>
+
+                  <div className="col-12 mb-4">
+                    <label className="form-label">Your Message</label>
+                    <textarea
+                      name="message"
+                      className="form-control"
+                      rows="5"
+                      placeholder="Write your message here..."
+                      value={formData.message}
+                      onChange={handleChange}
+                      required
+                    ></textarea>
+                  </div>
+
+                </div>
+
+                <div className="text-center">
+                  <button type="submit" className="btn contact-btn">
+                    Send Message
+                  </button>
+                </div>
+
+              </form>
+
+            </div>
           </div>
+
         </div>
 
-        <div className="col-md-7">
-          <form className="contact-form" onSubmit={handleSubmit}>
-            <div className="mb-3">
-              <label className="form-label">Your Name</label>
-              <input type="text" className="form-control" placeholder="Enter your name" required />
-            </div>
-
-            <div className="mb-3">
-              <label className="form-label">Email Address</label>
-              <input type="email" className="form-control" placeholder="Enter your email" required />
-            </div>
-
-            <div className="mb-3">
-              <label className="form-label">Subject</label>
-              <input type="text" className="form-control" placeholder="Enter subject" required />
-            </div>
-
-            <div className="mb-3">
-              <label className="form-label">Your Message</label>
-              <textarea className="form-control" rows="5" placeholder="Write your message..." required></textarea>
-            </div>
-
-            <button type="submit" className="btn gift-btn">
-              Send Message →
-            </button>
-          </form>
+        <div className="text-center mt-4">
+          <button
+            className="btn btn-outline-dark"
+            onClick={() => navigate("/")}
+          >
+            Back to Home
+          </button>
         </div>
+
       </div>
-    </section>
+    </div>
   );
 }
 
