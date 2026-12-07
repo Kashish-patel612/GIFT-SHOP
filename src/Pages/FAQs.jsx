@@ -166,7 +166,7 @@ function FAQs() {
     {
       category: "Returns",
       question: "How can I contact customer support?",
-      answer: "Visit our Contact page or email us at hello@giftora.com for assistance."
+      answer: "Visit our Contact page or email us at rkgiftshop625@gmail.com for assistance."
     }
   ];
 
