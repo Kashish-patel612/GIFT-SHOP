@@ -1,203 +1,290 @@
 
-import React from "react";
-import { useNavigate } from "react-router-dom";
-import "bootstrap/dist/css/bootstrap.min.css";
+import React, { useState } from "react";
 import "./Products.css";
 
-const products = [
-  {
-    id: 1,
-    name: "Chocolate Gift Hamper",
-    price: 599,
-    image: "https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=500"
-  },
-  {
-    id: 2,
-    name: "Cute Teddy Bear",
-    price: 799,
-    image: "https://images.unsplash.com/photo-1559454403-b8fb88521f11?w=500"
-  },
-  {
-    id: 3,
-    name: "Birthday Gift Box",
-    price: 999,
-    image: "https://images.unsplash.com/photo-1513201099705-a9746e1e201f?w=500"
-  },
-  {
-    id: 4,
-    name: "Rose Flower Bouquet",
-    price: 699,
-    image: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=500"
-  },
-  {
-    id: 5,
-    name: "Love Gift Box",
-    price: 899,
-    image: "https://images.unsplash.com/photo-1512909006721-3d6018887383?w=500"
-  },
-  {
-    id: 6,
-    name: "Beautiful Perfume",
-    price: 1199,
-    image: "https://images.unsplash.com/photo-1541643600914-78b084683601?w=500"
-  },
-  {
-    id: 7,
-    name: "Gift Basket",
-    price: 749,
-    image: "https://images.unsplash.com/photo-1513883049090-d0b7439799bf?w=500"
-  },
-  {
-    id: 8,
-    name: "Luxury Watch",
-    price: 1499,
-    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
-  },
-  {
-    id: 9,
-    name: "Heart Cushion",
-    price: 499,
-    image: "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=500"
-  },
-  {
-    id: 10,
-    name: "Photo Frame",
-    price: 399,
-    image: "https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=500"
-  },
-  {
-    id: 11,
-    name: "Artificial Flower Pot",
-    price: 549,
-    image: "https://images.unsplash.com/photo-1497250681960-ef046c08a56e?w=500"
-  },
-  {
-    id: 12,
-    name: "Cute Gift Mug",
-    price: 299,
-    image: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?w=500"
-  },
-  {
-    id: 13,
-    name: "Jewellery Gift Box",
-    price: 899,
-    image: "https://images.unsplash.com/photo-1617038220319-276d3cfab638?w=500"
-  },
-  {
-    id: 14,
-    name: "Birthday Surprise",
-    price: 1099,
-    image: "https://images.unsplash.com/photo-1464349153735-7db50ed83c84?w=500"
-  },
-  {
-    id: 15,
-    name: "Decorative Candle",
-    price: 349,
-    image: "https://images.unsplash.com/photo-1603006905003-be475563bc59?w=500"
-  },
-  {
-    id: 16,
-    name: "Sweet Chocolate Box",
-    price: 649,
-    image: "https://images.unsplash.com/photo-1511381939415-e44015466834?w=500"
-  },
-  {
-    id: 17,
-    name: "Mini Plant Gift",
-    price: 399,
-    image: "https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=500"
-  },
-  {
-    id: 18,
-    name: "Premium Gift Box",
-    price: 1299,
-    image: "https://images.unsplash.com/photo-1549465220-1a8b9238cd48?w=500"
-  },
-  {
-    id: 19,
-    name: "Soft Toy Gift",
-    price: 699,
-    image: "https://images.unsplash.com/photo-1562040506-a9b32cb51b94?w=500"
-  },
-  {
-    id: 20,
-    name: "Special Love Hamper",
-    price: 1599,
-    image: "https://images.unsplash.com/photo-1512909006721-3d6018887383?w=500"
-  }
+const categories = [
+  "Birthday",
+  "Chocolate",
+  "Flowers",
+  "Teddy Bear",
+  "Personalized",
+  "Gift Hampers",
+  "Handmade Decoration"
 ];
 
+const data = {
+  Birthday: [
+    ["Birthday Gift Box", 899],
+    ["Explosion Box", 999],
+    ["Memory Scrapbook", 599],
+    ["Paper Bouquet", 499],
+    ["Handmade Birthday Card", 199],
+    ["Surprise Basket", 799],
+    ["Photo Gift Box", 699],
+    ["Birthday Decoration", 549],
+    ["Birthday Hamper", 1199],
+    ["Mini Gift Box", 399]
+  ],
+  Chocolate: [
+    ["Chocolate Bouquet", 599],
+    ["Chocolate Basket", 899],
+    ["Chocolate Gift Box", 499],
+    ["Chocolate Explosion Box", 799],
+    ["Chocolate Flowers", 699],
+    ["Chocolate Hamper", 999],
+    ["Chocolate Jar", 349],
+    ["Surprise Chocolate Box", 549],
+    ["Chocolate Tray", 749],
+    ["Mini Chocolate Hamper", 399]
+  ],
+  Flowers: [
+    ["Paper Rose Bouquet", 499],
+    ["Crochet Flower Bouquet", 899],
+    ["Sunflower Bouquet", 399],
+    ["Handmade Tulip Bouquet", 549],
+    ["Felt Flower Arrangement", 699],
+    ["Ribbon Rose Bouquet", 599],
+    ["Mini Flower Pot", 299],
+    ["Daisy Bouquet", 449],
+    ["Forever Flower Box", 799],
+    ["Customized Bouquet", 999]
+  ],
+
+  "Teddy Bear": [
+    ["Handmade Teddy", 799],
+    ["Crochet Mini Teddy", 499],
+    ["Teddy Gift Basket", 999],
+    ["Teddy With Heart", 899],
+    ["Teddy Keychain", 199],
+    ["Teddy Surprise Box", 699],
+    ["Teddy Couple", 1199],
+    ["Teddy Flower Gift", 749],
+    ["Cute Teddy Hamper", 1099],
+    ["Personalized Teddy", 999]
+  ],
+  Personalized: [
+    ["Customized Photo Frame", 399],
+    ["Memory Book", 599],
+    ["Personalized Mug", 349],
+    ["Couple Scrapbook", 699],
+    ["Message Box", 499],
+    ["Photo Album", 799],
+    ["Personalized Keychain", 199],
+    ["Memory Explosion Box", 899],
+    ["Customized Frame", 549],
+    ["Love Letter Box", 449]
+  ],
+  "Gift Hampers": [
+    ["Premium Gift Hamper", 1499],
+    ["Birthday Basket", 999],
+    ["Chocolate Hamper", 899],
+    ["Self Care Hamper", 1199],
+    ["Mini Surprise Hamper", 599],
+    ["Love Gift Basket", 1099],
+    ["Festival Hamper", 1299],
+    ["Pink Gift Box", 799],
+    ["Luxury Gift Basket", 1599],
+    ["Customized Hamper", 1399]
+  ],
+
+  
+
+  "Handmade Decoration": [
+    ["Paper Lantern", 299],
+    ["Wall Hanging", 499],
+    ["Dream Catcher", 599],
+    ["Decorative Flower Pot", 349],
+    ["Photo Holder", 399],
+    ["Candle Holder", 449],
+    ["Desk Decor", 299],
+    ["Decorative Bottle", 349],
+    ["Handmade Wall Art", 699],
+    ["Customized Name Plate", 799]
+  ]
+};
+
+
+const imageCollections = {
+  Birthday: [
+    "https://chocomagic.in/wp-content/uploads/2026/03/IMG_20230516_072901-1.webp",
+    "https://chocomagic.in/wp-content/uploads/2026/03/IMG_20240123_221347-1-918x1024.webp",
+    "https://chocomagic.in/wp-content/uploads/2026/03/IMG_20250210_060611-1-768x1024.webp",
+    "https://chocomagic.in/wp-content/uploads/2026/03/IMG_20251003_111956-1-768x1024.webp",
+    "https://chocomagic.in/wp-content/uploads/2026/03/IMG_20251105_200744-1-768x1024.webp",
+    "https://chocomagic.in/wp-content/uploads/2026/03/IMG_20251122_173208-1.webp",
+    "https://chocomagic.in/wp-content/uploads/2026/03/IMG_20251204_194309-1-768x1024.webp",
+    "https://chocomagic.in/wp-content/uploads/2026/03/IMG_20250210_153859-1-768x1024.webp",
+    "https://chocomagic.in/wp-content/uploads/2026/03/IMG_20250414_065213-1-768x1024.webp",
+    "https://chocomagic.in/wp-content/uploads/2026/03/IMG_20251022_225414-1-768x1024.webp"
+  ],
+
+  Chocolate: [
+    "https://chocomagic.in/wp-content/uploads/2026/03/IMG_20251002_192452-1.webp",
+    "https://chocomagic.in/wp-content/uploads/2026/03/IMG_20251006_163347-1-768x1024.webp",
+    "https://chocomagic.in/wp-content/uploads/2026/03/IMG_20251101_232827-1-768x1024.webp",
+    "https://chocomagic.in/wp-content/uploads/2026/03/IMG_20251120_110744-1-768x1024.webp",
+    "https://chocomagic.in/wp-content/uploads/2026/03/IMG_20251205_095546-1-768x1024.webp",
+    "https://chocomagic.in/wp-content/uploads/2026/03/IMG_20251212_174947-1.webp",
+    "https://chocomagic.in/wp-content/uploads/2026/03/IMG_20251217_231309-1-768x1024.webp",
+    "https://chocomagic.in/wp-content/uploads/2026/03/IMG_20260101_120605-1-768x1024.webp",
+    "https://chocomagic.in/wp-content/uploads/2026/11/luxury-birthday-surprise-box-open-768x1024.jpg",
+    "https://chocomagic.in/wp-content/uploads/2026/01/IMG_20250514_054906-1-768x1024.webp"
+  ],
+
+Flowers: [
+  "https://bloomsinribbon.com/_next/image?q=75&url=%2Fimages%2Fcollections%2Fbirthday-joy.webp&w=1920",
+  "https://asset.bloomnation.com/c_pad%2Cd_vendor%3Aglobal%3Acatalog%3Aproduct%3Aimage.png%2Cf_auto%2Cfl_preserve_transparency%2Cq_auto/v1753383253/vendor/10646/catalog/product/2/0/20250724115410_file_68821ee257b1c",
+  "https://asset.bloomnation.com/c_fill%2Cd_vendor%3Aglobal%3Acatalog%3Aproduct%3Aimage.png%2Cf_auto%2Cfl_preserve_transparency%2Ch_2000%2Cq_auto%2Cw_2000/v1772711430/vendor/6784/catalog/product/2/0/20250709182404_file_686eb3c4500af",
+  "https://cennetcicek.com/assets/karisik-buketler-banner-DMNG4pik.jpg",
+  "https://unsplash.com/photos/0IsBu45B3T8/download?force=true",
+  "https://images.myglobalflowers.com/d2841ad2-5eec-40a2-6f8b-bb52bd045300/large",
+  "https://unsplash.com/photos/s3AFTBZ3cnc/download?force=true",
+  "https://asset.bloomnation.com/c_pad%2Cd_vendor%3Aglobal%3Acatalog%3Aproduct%3Aimage.png%2Cf_auto%2Cfl_preserve_transparency%2Cq_auto/v1605432384/vendor/7040/catalog/product/2/0/20200304071221_file_5e5ffd952a9e3_5e5ffe3625522.png",
+  "https://unsplash.com/photos/s3AFTBZ3cnc/download?force=true",
+  "https://unsplash.com/photos/0tSdTCEadTE/download?force=true"
+],
+
+
+ "Teddy Bear": [
+  "https://emilypatterns.com/cdn/shop/files/1420_0.jpg?v=1753983700",
+  "https://i.etsystatic.com/48041677/r/il/ed1628/6261807195/il_1080xN.6261807195_peux.jpg",
+  "https://cdn11.bigcommerce.com/s-tgrcca6nho/images/stencil/1280w/products/68390/144713/Crochet-Flower-Gift-Basket-With-White-Teddy-Heart-Balloon-SK-1497_144712__66397.1765451358.jpg",
+  "https://i.etsystatic.com/19902998/r/il/87d8fc/6723186211/il_1080xN.6723186211_28fz.jpg",
+  "https://i.etsystatic.com/63971867/r/il/02adce/7681442268/il_fullxfull.7681442268_g7xt.jpg",
+  "https://i.etsystatic.com/65294015/r/il/4d1d51/7918933060/il_794xN.7918933060_871w.jpg",
+  "https://images-static.nykaa.com/media/catalog/product/a/d/ad8d504VD1148_5.jpg?tr=w-500",
+  "https://cdn11.bigcommerce.com/s-tgrcca6nho/images/stencil/1280w/products/68390/144713/Crochet-Flower-Gift-Basket-With-White-Teddy-Heart-Balloon-SK-1497_144712__66397.1765451358.jpg",
+  "https://www.craftingpattern.com/cdn/shop/files/3_9d2b9225-9e73-4506-b41b-870fae8d85d9.png?v=1768661114&width=1445",
+  "https://i.etsystatic.com/65294015/r/il/4d1d51/7918933060/il_794xN.7918933060_871w.jpg"
+],
+
+    Personalized: [
+  "https://i.etsystatic.com/22105013/r/il/282d4c/3422625970/il_fullxfull.3422625970_e5do.jpg",
+  "https://i.etsystatic.com/24295433/r/il/df5e05/3521711964/il_fullxfull.3521711964_p2xl.jpg",
+  "https://i.etsystatic.com/61976532/r/il/937a2a/7966638955/il_794xN.7966638955_e2be.jpg",
+  "https://heart2heartgifts.in/wp-content/uploads/2023/04/WhatsApp-Image-2023-04-12-at-1.57.57-PM-3-1.webp",
+  "https://mossandtwine.com/img/image2_birthday-box-for-boyfriend-ideas_handwritten-love-notes.jpg",
+  "https://cdn11.bigcommerce.com/s-7f9rxjod7c/images/stencil/1280x1280/products/438046/1111870/GBOOKMAPLEPORT277__81967.1707925621.jpg?c=2&imbypass=on",
+  "https://www.personalizationmall.com/cat_image/600/54951-157088-250519122356.jpg",
+  "https://www.foreveraffection.com/cdn/shop/files/Exploding_Box-Black.jpg?v=1763388571",
+  "https://cdn.notonthehighstreet.com/fs/c8/9b/f7b7-f2af-4291-9bbc-08fe56c59844/original_personalised-wedding-frame.jpg",
+  "https://i.etsystatic.com/53772178/r/il/b015a0/6496630744/il_600x600.6496630744_hx1j.jpg"
+],
+
+ "Gift Hampers": [
+  
+  "https://bloomsandbeyond.shop/assets/home-studio-hamper.png",
+  "https://cdn1.igp.com/f_auto%2Cq_auto%2Ct_pnopt20prodlp/products/p-sweet-birthday-celebration-basket-275799-m.jpg",
+  "https://healthyhampers.com.au/cdn/shop/articles/Gift_Mum_a_Day_of_Healthy_Rejuvenation_with_Healthy_Mother_s_Day_Gifts.jpg?v=1775384392&width=2048",
+  "https://confettigifts.in/cdn/shop/products/IMG_4954.jpg?v=1717745557&width=720",
+  "https://i.etsystatic.com/48786431/r/il/028769/6172652691/il_570xN.6172652691_e5bm.jpg",
+  "https://www.fnp.com/images/pr/l/v20240109125643/love-treasures-for-her-gift-box_6.jpg",
+  "https://www.baskilicious.com/cdn/shop/files/gifts-2024-02-16T131637.536_1024x1024.png?v=1708075278",
+  "https://www.eternalflowers.in/cdn/shop/files/StaySweetBirthdayGiftHamper01.jpg?v=1706609166",
+  "https://www.lushflowerco.com.au/images/products/riwvspcqid.jpg",
+  "https://www.celebrationbox.co.nz/cdn/shop/files/PamperHer_5800x.png?v=1762987452"
+],
+   
+"Handmade Decoration": [
+  
+  "https://beadsjoycrafts.com/cdn/shop/files/multicolor-paper-lampshade-loktapaper_a82f364e-d57d-4325-b3a0-82ffdaa8fb6e_512x512.png?v=1747515903",
+  "https://lornaandlila.com.au/cdn/shop/products/image_83b2ff0a-6b5c-4c96-8c97-5cc0808c2186_2400x2400.jpg?v=1635131792",
+  "https://i.etsystatic.com/22438978/c/2250/2250/0/230/il/22dc27/3181165547/il_800x800.3181165547_40a2.jpg",
+  "https://i.pinimg.com/736x/2f/fd/65/2ffd652101af814b851f3a214604e574.jpg",
+  "https://i0.wp.com/auburnartisan.com/wp-content/uploads/2019/09/acs_2405.jpg?fit=1200%2C810&ssl=1&w=640",
+  "https://i.etsystatic.com/51185024/r/il/92c3b2/6636964893/il_fullxfull.6636964893_tnff.jpg",
+  "https://img.indiahandmade.com/catalog/product/cache/dee0bc41489afb86ae85561eae1bc64e/f/r/freepik__assistant__29161.png",
+  "https://i.etsystatic.com/12438065/r/il/c98e27/3824213017/il_570xN.3824213017_6419.jpg",
+  "https://www.brooklyncraftcompany.com/cdn/shop/products/niroma3.jpg?v=1528232334&width=1024",
+  "https://www.zwende.com/cdn/shop/files/Personalized-Handmade-Quilling-Floral-Theme-Framed-Name-Plate-3.jpg?v=1739535767&width=1080"
+],
+};
+
 function Products() {
+  const [selected, setSelected] = useState("All");
 
-  const navigate = useNavigate();
+  const products = Object.entries(data).flatMap(([category, items]) =>
+    items.map((item, index) => ({
+      id: `${category}-${index}`,
+      name: item[0],
+      price: item[1],
+      category,
+     image: imageCollections[category]?.[index] || ""
+    }))
+  );
 
-  const handleBuyNow = (product) => {
-    navigate("/contact", {
-      state: { product }
-    });
-  };
+  const filtered =
+    selected === "All"
+      ? products
+      : products.filter((product) => product.category === selected);
 
   return (
     <div className="products-page">
+      <div className="products-heading">
+        <h1>Our Handmade Products</h1>
+        <p>Beautiful Gifts Made With Love ❤️</p>
+      </div>
 
-      <div className="container py-5">
+      <div className="container">
+        <div className="category-buttons">
+          <button
+            className={selected === "All" ? "category-btn active" : "category-btn"}
+            onClick={() => setSelected("All")}
+          >
+            All Products
+          </button>
 
-        <div className="text-center mb-5">
-          <h1 className="products-title">
-            Our Gift Collection ♡
-          </h1>
-
-          <p className="text-muted">
-            Find the Perfect Gift for Your Loved Ones!
-          </p>
+          {categories.map((category) => (
+            <button
+              key={category}
+              className={selected === category ? "category-btn active" : "category-btn"}
+              onClick={() => setSelected(category)}
+            >
+              {category}
+            </button>
+          ))}
         </div>
 
+        <p className="product-count">
+          Showing {filtered.length} Products
+        </p>
+
         <div className="row g-4">
-
-          {products.map((product) => (
-
-            <div
-              className="col-lg-3 col-md-4 col-sm-6"
-              key={product.id}
-            >
-
-              <div className="card product-card h-100">
-
-                <img
-                  src={product.image}
-                  className="card-img-top product-image"
-                  alt={product.name}
-                  onError={(e) => {
-                    e.currentTarget.src =
-                      "https://placehold.co/500x400?text=Gift+Product";
-                  }}
-                />
-
-                <div className="card-body text-center">
-
-                  <h5 className="card-title">
-                    {product.name}
-                  </h5>
-
-                  <h5 className="product-price">
-                    ₹{product.price}
-                  </h5>
-
-                  <button
-                    className="btn buy-btn w-100"
-                    onClick={() => handleBuyNow(product)}
-                  >
-                    Buy Now ♡
-                  </button>
-
+          {filtered.map((product) => (
+            <div className="col-lg-3 col-md-4 col-sm-6" key={product.id}>
+              <div className="product-card">
+                <div className="product-img-box">
+                  <img
+  src={product.image}
+  alt={product.name}
+  className="product-img"
+  onError={(e) => {
+    e.currentTarget.src =
+      "https://placehold.co/600x700?text=Teddy+Image";
+  }}
+/>
                 </div>
 
+                <div className="product-info">
+                  <span className="product-category">
+                    {product.category}
+                  </span>
+
+                  <h5>{product.name}</h5>
+                  <h4>₹{product.price}</h4>
+
+                  <button
+                    className="buy-btn"
+                    onClick={() =>
+                      alert(`${product.name} - ₹${product.price}`)
+                    }
+                  >
+                    Buy Now
+                  </button>
+                </div>
               </div>
-
             </div>
-
           ))}
-
         </div>
       </div>
     </div>
