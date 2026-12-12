@@ -18,6 +18,8 @@ body {
   background-color: #fffafd;
   color: #49223a;
   overflow-x: hidden;
+  padding-top: 105px;
+  margin: 0;
 }
 
 /* ROOT */

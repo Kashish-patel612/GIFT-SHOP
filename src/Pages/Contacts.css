@@ -1,63 +1,195 @@
 
-.contact-page {
-  background: #fff5f7;
+.rk-contact {
+  padding: 65px 6%;
+  background: linear-gradient(135deg, #fff7fa, #fff0f5, #fffaf0);
   min-height: 100vh;
-  padding-bottom: 30px;
+  font-family: Arial, sans-serif;
 }
 
-.contact-title {
-  color: #d63384;
+.rk-contact-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.rk-contact-heading span {
+  color: #b47a36;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.rk-contact-heading h1 {
+  color: #702344;
   font-size: 42px;
+  margin: 12px 0;
   font-weight: bold;
 }
 
-.contact-card {
+.rk-contact-heading h1 strong {
+  color: #c58b42;
+}
+
+.rk-contact-heading p {
+  color: #777;
+  font-size: 16px;
+}
+
+.rk-contact-wrapper {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
   background: white;
-  padding: 35px;
-  border-radius: 18px;
-  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.10);
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 12px 40px rgba(112, 35, 68, 0.13);
 }
 
-.contact-card h3 {
-  color: #d63384;
-  font-weight: bold;
-}
-
-.contact-card .form-label {
-  font-weight: 600;
-  color: #444;
-}
-
-.contact-card .form-control {
-  border: 1px solid #f0b6ce;
-  border-radius: 8px;
-  padding: 12px;
-}
-
-.contact-card .form-control:focus {
-  border-color: #d63384;
-  box-shadow: 0 0 5px rgba(214, 51, 132, 0.3);
-}
-
-.contact-btn {
-  background: #d63384;
-  color: white;
-  padding: 12px 35px;
-  border-radius: 25px;
-  font-weight: bold;
-}
-
-.contact-btn:hover {
-  background: #ad2168;
+.rk-contact-left {
+  padding: 45px 35px;
+  background: linear-gradient(145deg, #792747, #a33b65);
   color: white;
 }
 
-@media (max-width: 576px) {
-  .contact-card {
-    padding: 20px;
+.rk-contact-left h2 {
+  font-size: 28px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.rk-left-text {
+  color: #f9e8ef;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.rk-info-card {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  margin: 25px 0;
+}
+
+.rk-icon {
+  width: 48px;
+  height: 48px;
+  min-width: 48px;
+  border-radius: 13px;
+  background: #f5dcae;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+}
+
+.rk-info-card h4 {
+  font-size: 16px;
+  margin: 0 0 6px;
+  color: #ffe1a8;
+}
+
+.rk-info-card p {
+  margin: 0;
+  color: white;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.rk-contact-social {
+  border-top: 1px solid rgba(255,255,255,0.3);
+  margin-top: 35px;
+  padding-top: 20px;
+}
+
+.rk-contact-social h4 {
+  color: #f5dcae;
+  letter-spacing: 2px;
+}
+
+.rk-contact-social p {
+  color: white;
+  font-size: 14px;
+}
+
+.rk-contact-right {
+  padding: 45px 40px;
+}
+
+.rk-contact-right h2 {
+  color: #702344;
+  font-size: 27px;
+  font-weight: bold;
+}
+
+.rk-contact-right > p {
+  color: #888;
+  margin-bottom: 25px;
+}
+
+.rk-contact-right label {
+  display: block;
+  color: #702344;
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+
+.rk-contact-right input,
+.rk-contact-right textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #ead5df;
+  border-radius: 9px;
+  margin-bottom: 19px;
+  background: #fffafd;
+  outline: none;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+
+.rk-contact-right input:focus,
+.rk-contact-right textarea:focus {
+  border-color: #b47a36;
+  box-shadow: 0 0 0 3px rgba(180,122,54,0.1);
+}
+
+.rk-contact-right textarea {
+  resize: vertical;
+}
+
+.rk-contact-right button {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #792747, #b47a36);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.rk-contact-right button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px rgba(121,39,71,0.25);
+}
+
+.rk-contact-right button span {
+  margin-left: 8px;
+}
+
+@media (max-width: 768px) {
+  .rk-contact-wrapper {
+    grid-template-columns: 1fr;
   }
 
-  .contact-title {
+  .rk-contact-heading h1 {
     font-size: 32px;
+  }
+
+  .rk-contact-left,
+  .rk-contact-right {
+    padding: 30px 22px;
   }
 }

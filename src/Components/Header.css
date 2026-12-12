@@ -1,30 +1,147 @@
-.footer-social {
+
+/* MAIN HEADER */
+.fixed-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+}
+
+/* TOP LINE */
+.top-line {
+  background: #f8dce8;
+  color: #753451;
+  text-align: center;
+  padding: 8px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+/* NAVBAR */
+.custom-header {
+  background: #fff8f0;
+  width: 100%;
+  box-shadow: 0 3px 12px rgba(112, 35, 68, 0.15);
+  border-bottom: 3px solid #f5dcae;
+}
+
+.header-container {
+  max-width: 1300px;
+  margin: auto;
+  padding: 10px 20px;
   display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+/* LOGO */
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none !important;
+  flex-shrink: 0;
+}
+
+.brand img {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #fff;
+  padding: 5px;
+  border: 3px solid #f5dcae;
+  box-shadow: 0 4px 12px rgba(112, 35, 68, 0.18);
+}
+
+/* BRAND NAME */
+.brand-name {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: Arial, sans-serif;
+  font-size: 22px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.brand-name .brand-rk {
+  color: #b83280 !important;
+}
+
+.brand-name .brand-gold {
+  color: #b47a36 !important;
+}
+
+/* NAVIGATION LINKS */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
   flex-wrap: wrap;
-  gap: 25px;
-  align-items: center;
 }
 
-.footer-social a {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #ffc107;
+.nav-menu a {
   text-decoration: none;
-  font-size: 16px;
-  font-weight: 500;
-  transition: 0.3s ease;
+  color: #753451 !important;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.3s ease;
 }
 
-.footer-social i {
-  font-size: 21px;
+.nav-menu a:hover {
+  color: #c07093 !important;
 }
 
-.footer-social a:hover {
-  color: white;
-  transform: translateY(-4px);
+/* CONTACT BUTTON */
+.nav-menu .contact-btn {
+  background: #b83280;
+  color: #fff !important;
+  padding: 10px 17px;
+  border-radius: 25px;
+  font-weight: bold;
+  box-shadow: 0 3px 8px rgba(184, 50, 128, 0.2);
 }
 
-.footer-social a:hover i {
-  color: #ffc107;
+.nav-menu .contact-btn:hover {
+  background: #753451;
+  color: #fff !important;
+  transform: translateY(-2px);
+}
+
+/* TABLET */
+@media (max-width: 1000px) {
+  .header-container {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .nav-menu {
+    justify-content: center;
+    padding-bottom: 8px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .brand img {
+    width: 60px;
+    height: 60px;
+  }
+
+  .brand-name {
+    font-size: 19px;
+  }
+
+  .nav-menu {
+    gap: 12px;
+  }
+
+  .nav-menu a {
+    font-size: 13px;
+  }
 }

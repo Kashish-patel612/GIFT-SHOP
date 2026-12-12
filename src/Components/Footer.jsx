@@ -1,69 +1,123 @@
 
 import React from "react";
 import { Link } from "react-router-dom";
+import {
+  FaInstagram,
+  FaFacebookF,
+  FaWhatsapp,
+  FaYoutube,
+  FaXTwitter
+} from "react-icons/fa6";
+
 import "./Footer.css";
 
 function Footer() {
   return (
     <footer className="rk-footer">
-      <div className="container py-5">
-        <div className="row g-4">
 
-          {/* ABOUT */}
-          <div className="col-md-5">
-            <h2 className="fw-bold">
-              <span className="text-warning">RK</span> GIFT SHOP 🎁
+      <div className="rk-footer-container">
+
+        {/* Brand and Logo */}
+        <div className="rk-footer-brand">
+
+          <div className="rk-footer-logo">
+            <img
+              src="/rk-logo.png"
+              alt="RK Gift Shop Logo"
+            />
+
+            <h2>
+              RK <span>GIFT SHOP</span>
             </h2>
-
-            <p>
-              Make every moment special with beautiful gifts for
-              birthdays, anniversaries, weddings and every celebration.
-            </p>
-
-            <div className="footer-social">
-              <a href="https://www.instagram.com/" target="_blank" rel="noreferrer">
-                <i className="bi bi-instagram"></i> Instagram
-              </a>
-
-              <a href="https://www.facebook.com/" target="_blank" rel="noreferrer">
-                <i className="bi bi-facebook"></i> Facebook
-              </a>
-
-              <a href="https://www.pinterest.com/" target="_blank" rel="noreferrer">
-                <i className="bi bi-pinterest"></i> Pinterest
-              </a>
-            </div>
           </div>
 
-          {/* QUICK LINKS */}
-          <div className="col-md-3">
-            <h5 className="text-warning fw-bold">Quick Links</h5>
+          <p>
+            Make every occasion special with beautiful
+            gifts and unforgettable memories.
+          </p>
 
-            <div className="footer-links">
-              <Link to="/">Home</Link>
-              <Link to="/products">Products</Link>
-              <Link to="/services">Services</Link>
-              <Link to="/gallery">Gallery</Link>
-              <Link to="/faqs">FAQs</Link>
-              <Link to="/contact">Contact</Link>
-            </div>
+          {/* Social Media */}
+          <h3 className="social-heading">Follow Us</h3>
+
+          <div className="rk-social-icons">
+
+            <a href="https://www.instagram.com/"
+              target="_blank" rel="noreferrer"
+              aria-label="Instagram">
+              <FaInstagram />
+            </a>
+
+            <a href="https://www.facebook.com/"
+              target="_blank" rel="noreferrer"
+              aria-label="Facebook">
+              <FaFacebookF />
+            </a>
+
+            <a href="https://wa.me/"
+              target="_blank" rel="noreferrer"
+              aria-label="WhatsApp">
+              <FaWhatsapp />
+            </a>
+
+            <a href="https://www.youtube.com/"
+              target="_blank" rel="noreferrer"
+              aria-label="YouTube">
+              <FaYoutube />
+            </a>
+
+            <a href="https://x.com/"
+              target="_blank" rel="noreferrer"
+              aria-label="Twitter">
+              <FaXTwitter />
+            </a>
+
           </div>
-
-          {/* CONTACT */}
-          <div className="col-md-4">
-            <h5 className="text-warning fw-bold">Contact Us</h5>
-
-            <p><i className="bi bi-geo-alt-fill"></i> Vadoodara, Gujarat, India</p>
-            <p><i className="bi bi-envelope-fill"></i> rkgiftshop625@gmail.com</p>
-            <p><i className="bi bi-gift-fill"></i> Gifts Made With Love</p>
-          </div>
-
         </div>
+
+        {/* Quick Links */}
+        <div className="rk-footer-links">
+          <h3>Quick Links</h3>
+
+          <Link to="/">Home</Link>
+          <Link to="/products">Products</Link>
+          <Link to="/about">About Us</Link>
+          <Link to="/services">Services</Link>
+          <Link to="/gallery">Gallery</Link>
+        </div>
+
+        {/* Customer Support */}
+        <div className="rk-footer-links">
+          <h3>Customer Support</h3>
+
+          <Link to="/faqs">FAQs</Link>
+          <Link to="/contact">Contact Us</Link>
+        </div>
+
+        {/* Contact Information */}
+        <div className="rk-footer-contact">
+          <h3>Contact Information</h3>
+
+          <p>📍 Vadodara - 390009</p>
+          <p>📧 rkgiftshop625@gmail.com</p>
+          <p>📞 +91 9099477984</p>
+        </div>
+
       </div>
 
-      <div className="footer-bottom text-center py-3">
-        © 2026 RK Gift Shop. All Rights Reserved. ❤️
+      {/* Copyright */}
+      <div className="rk-footer-bottom">
+
+        <p>
+          © {new Date().getFullYear()} RK GIFT SHOP.
+          All Rights Reserved.
+        </p>
+
+        <p>
+          Made with ❤️ for Every Special Moment
+        </p>
+
       </div>
+
     </footer>
   );
 }

@@ -1,200 +1,88 @@
 
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import React from "react";
 import "./Contacts.css";
 
-function Contact() {
-  const navigate = useNavigate();
-
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    subject: "",
-    message: ""
-  });
-
-  const [success, setSuccess] = useState("");
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(false);
-
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-
-    setSuccess("");
-    setError("");
-    setLoading(true);
-
-    try {
-      const response = await fetch(
-        "http://localhost/gift-shop-api/contact/add_contact.php",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify(formData)
-        }
-      );
-
-      const result = await response.json();
-
-      if (!response.ok) {
-        throw new Error(result.message || "Something went wrong");
-      }
-
-      setSuccess("Thank you! Your message has been submitted successfully.");
-
-      setFormData({
-        name: "",
-        email: "",
-        phone: "",
-        subject: "",
-        message: ""
-      });
-
-    } catch (err) {
-      setError(err.message || "Unable to connect to backend.");
-    } finally {
-      setLoading(false);
-    }
-  };
-
+function Contacts() {
   return (
-    <div className="contact-page">
-      <div className="container py-5">
+    <section className="rk-contact">
+      <div className="rk-contact-heading">
+        <span>WE ARE HERE FOR YOU</span>
+        <h1>Get In <strong>Touch</strong></h1>
+        <p>
+          Have a question or looking for the perfect gift?
+          We'd love to hear from you!
+        </p>
+      </div>
 
-        <div className="text-center mb-5">
-          <h1 className="contact-title">Contact Us</h1>
-          <p className="text-muted">
-            Have questions? We would love to hear from you!
+      <div className="rk-contact-wrapper">
+
+        <div className="rk-contact-left">
+          <h2>Let's Connect!</h2>
+          <p className="rk-left-text">
+            Your happiness is our priority. Contact us
+            for gift ideas, orders and any assistance.
           </p>
-        </div>
 
-        <div className="row justify-content-center">
-          <div className="col-lg-8">
-            <div className="contact-card">
-
-              <h3 className="text-center mb-4">
-                Get In Touch 💌
-              </h3>
-
-              {success && (
-                <div className="alert alert-success">
-                  {success}
-                </div>
-              )}
-
-              {error && (
-                <div className="alert alert-danger">
-                  {error}
-                </div>
-              )}
-
-              <form onSubmit={handleSubmit}>
-                <div className="row">
-
-                  <div className="col-md-6 mb-3">
-                    <label className="form-label">Full Name</label>
-                    <input
-                      type="text"
-                      name="name"
-                      className="form-control"
-                      placeholder="Enter your name"
-                      value={formData.name}
-                      onChange={handleChange}
-                      required
-                    />
-                  </div>
-
-                  <div className="col-md-6 mb-3">
-                    <label className="form-label">Email Address</label>
-                    <input
-                      type="email"
-                      name="email"
-                      className="form-control"
-                      placeholder="Enter your email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      required
-                    />
-                  </div>
-
-                  <div className="col-md-6 mb-3">
-                    <label className="form-label">Phone Number</label>
-                    <input
-                      type="tel"
-                      name="phone"
-                      className="form-control"
-                      placeholder="Enter phone number"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      required
-                    />
-                  </div>
-
-                  <div className="col-md-6 mb-3">
-                    <label className="form-label">Subject</label>
-                    <input
-                      type="text"
-                      name="subject"
-                      className="form-control"
-                      placeholder="Enter subject"
-                      value={formData.subject}
-                      onChange={handleChange}
-                      required
-                    />
-                  </div>
-
-                  <div className="col-12 mb-4">
-                    <label className="form-label">Your Message</label>
-                    <textarea
-                      name="message"
-                      className="form-control"
-                      rows="5"
-                      placeholder="Write your message here..."
-                      value={formData.message}
-                      onChange={handleChange}
-                      required
-                    ></textarea>
-                  </div>
-
-                </div>
-
-                <div className="text-center">
-                  <button
-                    type="submit"
-                    className="btn contact-btn"
-                    disabled={loading}
-                  >
-                    {loading ? "Sending..." : "Send Message"}
-                  </button>
-                </div>
-              </form>
-
+          <div className="rk-info-card">
+            <div className="rk-icon">📍</div>
+            <div>
+              <h4>Our Location</h4>
+              <p>Vadodara - 390009, Gujarat</p>
             </div>
+          </div>
+
+          <div className="rk-info-card">
+            <div className="rk-icon">📧</div>
+            <div>
+              <h4>Email Address</h4>
+              <p>rkgiftshop625@gmail.com</p>
+            </div>
+          </div>
+
+          <div className="rk-info-card">
+            <div className="rk-icon">📞</div>
+            <div>
+              <h4>Phone Number</h4>
+              <p>+91 9099477984</p>
+            </div>
+          </div>
+
+          <div className="rk-contact-social">
+            <h4>RK GIFT SHOP</h4>
+            <p>Making Every Occasion Special! 🎁</p>
           </div>
         </div>
 
-        <div className="text-center mt-4">
-          <button
-            className="btn btn-outline-dark"
-            onClick={() => navigate("/")}
-          >
-            Back to Home
-          </button>
+        <div className="rk-contact-right">
+          <h2>Send Us a Message</h2>
+          <p>Fill out the form below and connect with us.</p>
+
+          <form onSubmit={(e) => {
+            e.preventDefault();
+            alert("Thank you! Your message has been submitted.");
+            e.target.reset();
+          }}>
+            <label>Your Name</label>
+            <input type="text" placeholder="Enter your name" required />
+
+            <label>Email Address</label>
+            <input type="email" placeholder="Enter your email" required />
+
+            <label>Subject</label>
+            <input type="text" placeholder="Enter subject" required />
+
+            <label>Your Message</label>
+            <textarea rows="4" placeholder="Write your message..." required></textarea>
+
+            <button type="submit">
+              Send Message <span>➜</span>
+            </button>
+          </form>
         </div>
 
       </div>
-    </div>
+    </section>
   );
 }
 
-export default Contact;
+export default Contacts;

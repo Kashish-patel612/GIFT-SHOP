@@ -26,7 +26,7 @@ function App() {
           <Route path="/services" element={<Services />} />
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/faqs" element={<FAQs />} />
-          <Route path="/contacts" element={<Contacts />} />
+          <Route path="/contact" element={<Contacts />} />
         </Routes>
       </main>
 
