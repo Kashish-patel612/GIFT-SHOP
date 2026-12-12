@@ -15,6 +15,8 @@ function Contact() {
   });
 
   const [success, setSuccess] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -23,18 +25,46 @@ function Contact() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    setSuccess("Thank you! Your message has been submitted successfully.");
+    setSuccess("");
+    setError("");
+    setLoading(true);
 
-    setFormData({
-      name: "",
-      email: "",
-      phone: "",
-      subject: "",
-      message: ""
-    });
+    try {
+      const response = await fetch(
+        "http://localhost/gift-shop-api/contact/add_contact.php",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(formData)
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Something went wrong");
+      }
+
+      setSuccess("Thank you! Your message has been submitted successfully.");
+
+      setFormData({
+        name: "",
+        email: "",
+        phone: "",
+        subject: "",
+        message: ""
+      });
+
+    } catch (err) {
+      setError(err.message || "Unable to connect to backend.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -49,7 +79,6 @@ function Contact() {
         </div>
 
         <div className="row justify-content-center">
-
           <div className="col-lg-8">
             <div className="contact-card">
 
@@ -63,8 +92,13 @@ function Contact() {
                 </div>
               )}
 
-              <form onSubmit={handleSubmit}>
+              {error && (
+                <div className="alert alert-danger">
+                  {error}
+                </div>
+              )}
 
+              <form onSubmit={handleSubmit}>
                 <div className="row">
 
                   <div className="col-md-6 mb-3">
@@ -135,16 +169,18 @@ function Contact() {
                 </div>
 
                 <div className="text-center">
-                  <button type="submit" className="btn contact-btn">
-                    Send Message
+                  <button
+                    type="submit"
+                    className="btn contact-btn"
+                    disabled={loading}
+                  >
+                    {loading ? "Sending..." : "Send Message"}
                   </button>
                 </div>
-
               </form>
 
             </div>
           </div>
-
         </div>
 
         <div className="text-center mt-4">
