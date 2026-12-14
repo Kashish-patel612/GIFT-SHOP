@@ -1,7 +1,4 @@
-<<<<<<< HEAD
-=======
 
->>>>>>> efb5b1f56c3d4520c4caedfcc8150b40694dea35
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useShop } from "../Context/ShopContext";
