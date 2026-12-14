@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+
+>>>>>>> efb5b1f56c3d4520c4caedfcc8150b40694dea35
 import React, { useState, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import "./Products.css";

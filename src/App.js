@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+
+>>>>>>> efb5b1f56c3d4520c4caedfcc8150b40694dea35
 import React from "react";
 import { Routes, Route } from "react-router-dom";
 import "./App.css";
