@@ -370,3 +370,25 @@ body {
   color: #b47a36;
   font-weight: 800;
 }
+.rk-header-logo-img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  border-radius: 50%;
+  background: #ffffff;
+  padding: 3px;
+  border: 2.5px solid #f5dcae;
+  box-shadow: 0 0 10px rgba(245, 220, 174, 0.5);
+}
+
+.rk-brand-pink {
+  color: #b83280;
+  font-weight: 800;
+  font-style: normal;
+}
+
+.rk-brand-gold {
+  color: #b47a36;
+  font-weight: 800;
+  font-style: normal;
+}
