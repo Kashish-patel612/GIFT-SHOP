@@ -1,12 +1,6 @@
-<<<<<<< HEAD
-import React from "react";
-import { Link } from "react-router-dom";
-=======
-
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useShop } from "../Context/ShopContext";
->>>>>>> 84fe8bab3ab3d1dd06ad2bb8fd6567221900447d
 import "./Header.css";
 
 function Header() {
@@ -14,10 +8,6 @@ function Header() {
   const [search, setSearch] = useState("");
   const navigate = useNavigate();
 
-<<<<<<< HEAD
-      <nav className="custom-header">
-        <div className="header-container">
-=======
   const { cartCount, wishlistCount } = useShop();
 
   const closeMenu = () => setMenuOpen(false);
@@ -75,19 +65,16 @@ function Header() {
         </button>
       </div>
 
-      
-<nav className="rk-nav">
-  <Link to="/" onClick={closeMenu}>Home</Link>
-  <Link to="/about" onClick={closeMenu}>About</Link>
-  <Link to="/products" onClick={closeMenu}>Products</Link>
-  <Link to="/services" onClick={closeMenu}>Services</Link>
-  <Link to="/gallery" onClick={closeMenu}>Gallery</Link>
-  <Link to="/faqs" onClick={closeMenu}>FAQs</Link>
-  <Link to="/contact" onClick={closeMenu}>Contact Us</Link>
-</nav>
->>>>>>> 84fe8bab3ab3d1dd06ad2bb8fd6567221900447d
-
-      
+      {/* NAVIGATION LINKS */}
+      <nav className="rk-nav">
+        <Link to="/" onClick={closeMenu}>Home</Link>
+        <Link to="/about" onClick={closeMenu}>About</Link>
+        <Link to="/products" onClick={closeMenu}>Products</Link>
+        <Link to="/services" onClick={closeMenu}>Services</Link>
+        <Link to="/gallery" onClick={closeMenu}>Gallery</Link>
+        <Link to="/faqs" onClick={closeMenu}>FAQs</Link>
+        <Link to="/contact" onClick={closeMenu}>Contact Us</Link>
+      </nav>
 
       {/* SIDE MENU */}
       {menuOpen && (
@@ -112,18 +99,8 @@ function Header() {
             <Link to="/cart" onClick={closeMenu}>🛒 Cart</Link>
           </aside>
         </div>
-<<<<<<< HEAD
-      </nav>
-
-      <div className="top-line">
-        Welcome to RK Gift Shop | Make Every Moment Special
-      </div>
-
-    </div>
-=======
       )}
     </header>
->>>>>>> 84fe8bab3ab3d1dd06ad2bb8fd6567221900447d
   );
 }
 

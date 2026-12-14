@@ -1,11 +1,6 @@
-<<<<<<< HEAD
 import React, { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
-=======
 
-import React from "react";
-import { Routes, Route } from "react-router-dom";
->>>>>>> 84fe8bab3ab3d1dd06ad2bb8fd6567221900447d
 import "./App.css";
 
 import Header from "./Components/Header";
