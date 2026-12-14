@@ -1,3 +1,4 @@
+
 import React from "react";
 import { Routes, Route } from "react-router-dom";
 import "./App.css";
@@ -12,10 +13,14 @@ import Services from "./Pages/Services";
 import Gallery from "./Pages/Gallery";
 import FAQs from "./Pages/FAQs";
 import Contacts from "./Pages/Contacts";
+import Cart from "./Pages/cart";
+import Wishlist from "./Pages/Wishlist";
+
+import { ShopProvider } from "./Context/ShopContext";
 
 function App() {
   return (
-    <>
+    <ShopProvider>
       <Header />
 
       <main>
@@ -27,11 +32,13 @@ function App() {
           <Route path="/gallery" element={<Gallery />} />
           <Route path="/faqs" element={<FAQs />} />
           <Route path="/contact" element={<Contacts />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/wishlist" element={<Wishlist />} />
         </Routes>
       </main>
 
       <Footer />
-    </>
+    </ShopProvider>
   );
 }
 
