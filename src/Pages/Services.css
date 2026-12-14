@@ -5,12 +5,13 @@
   overflow-x: hidden;
 }
 
-/* 1. HERO BANNER */
+/* 1. HERO BANNER (Soft Pastel Pink Theme) */
 .rk-srv-banner {
-  background: linear-gradient(135deg, #6b1432 0%, #9c2b50 55%, #b54868 100%);
-  color: #ffffff;
+  background: linear-gradient(135deg, #ffd6e5 0%, #fff0f5 50%, #fce1ed 100%);
+  color: #6b1432;
   text-align: center;
   padding: 75px 20px 85px;
+  border-bottom: 2px solid #f5d0df;
 }
 
 .rk-srv-banner-content {
@@ -20,8 +21,9 @@
 
 .rk-srv-pill {
   display: inline-block;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: #ffffff;
+  border: 1.5px solid #e9a1bd;
+  color: #b54868;
   padding: 6px 18px;
   border-radius: 30px;
   font-size: 12px;
@@ -34,15 +36,16 @@
   font-size: 40px;
   line-height: 1.25;
   margin-bottom: 16px;
+  color: #8e2145 !important;
 }
 
 .rk-srv-banner h1 span {
-  color: #ffd54f;
+  color: #d94d88;
 }
 
 .rk-srv-banner p {
   font-size: 16px;
-  opacity: 0.92;
+  color: #7a3b55;
   line-height: 1.6;
 }
 

@@ -7,17 +7,13 @@
   overflow-x: hidden;
 }
 
-/* HERO SECTION */
+/* HERO SECTION (Soft Pastel Pink Theme) */
 .gift-faq-hero {
-  background:
-    linear-gradient(135deg, rgba(84, 23, 47, 0.9), rgba(152, 46, 97, 0.85)),
-    url("https://unsplash.com")
-    center/cover no-repeat;
+  background: linear-gradient(135deg, #ffd6e5 0%, #fff0f5 50%, #fce1ed 100%);
   padding: 80px 20px 90px;
   text-align: center;
-  color: #ffffff;
-  border-bottom: 4px solid #f5dcae;
-  box-shadow: 0 12px 35px rgba(84, 23, 47, 0.2);
+  color: #6b1432;
+  border-bottom: 2px solid #f5d0df;
 }
 
 .hero-inner {
@@ -27,27 +23,28 @@
 
 .gift-faq-hero .badge {
   display: inline-block;
-  background: linear-gradient(135deg, #f5dcae, #e5c185);
-  color: #54172f;
+  background: #ffffff;
+  color: #b54868;
+  border: 1.5px solid #e9a1bd;
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 1.5px;
   padding: 7px 20px;
   border-radius: 30px;
   margin-bottom: 18px;
-  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 3px 10px rgba(181, 72, 104, 0.1);
 }
 
 .gift-faq-hero h1 {
   font-size: 44px;
   font-weight: 800;
   margin-bottom: 14px;
-  text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  color: #8e2145 !important;
 }
 
 .gift-faq-hero p {
   font-size: 17.5px;
-  color: #fcecf2;
+  color: #7a3b55;
   margin-bottom: 26px;
 }
 
@@ -278,7 +275,23 @@
 }
 
 /* BUTTONS */
-.gift-faq-hero .btn,
+.gift-faq-hero .btn {
+  background: linear-gradient(135deg, #d94d88, #a82c62);
+  color: #ffffff;
+  font-weight: 700;
+  padding: 13px 30px;
+  border-radius: 30px;
+  box-shadow: 0 6px 16px rgba(168, 44, 98, 0.25);
+  transition: all 0.35s ease;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.gift-faq-hero .btn:hover {
+  background: #87204d;
+  transform: translateY(-4px) scale(1.04);
+}
+
 .gift-faq-cta .btn {
   background: linear-gradient(135deg, #f5dcae, #e5c185);
   color: #54172f;
@@ -291,7 +304,6 @@
   display: inline-block;
 }
 
-.gift-faq-hero .btn:hover,
 .gift-faq-cta .btn:hover {
   background: #ffffff;
   transform: translateY(-4px) scale(1.04);

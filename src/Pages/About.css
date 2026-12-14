@@ -6,11 +6,13 @@
 }
 
 /* 1. EDITORIAL HEADER BANNER */
+/* 1. SOFT COMFORTABLE PASTEL PINK BANNER */
 .rk-about-banner {
-  background: linear-gradient(135deg, #6b1432 0%, #9c2b50 60%, #b54868 100%);
-  color: #ffffff;
+  background: linear-gradient(135deg, #ffd6e5 0%, #fff0f5 50%, #fce1ed 100%);
+  color: #6b1432;
   text-align: center;
   padding: 75px 20px 95px;
+  border-bottom: 2px solid #f5d0df;
 }
 
 .rk-about-banner-inner {
@@ -20,27 +22,32 @@
 
 .rk-about-pill {
   display: inline-block;
-  background: rgba(255, 255, 255, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: #ffffff;
+  color: #b54868;
+  border: 1.5px solid #e9a1bd;
   padding: 6px 18px;
   border-radius: 30px;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 2px;
   margin-bottom: 18px;
+  box-shadow: 0 3px 10px rgba(181, 72, 104, 0.1);
 }
 
 .rk-about-banner h1 {
   font-size: 40px;
   line-height: 1.25;
   margin-bottom: 16px;
+  color: #8e2145 !important;
+  font-weight: 800;
 }
 
 .rk-about-banner p {
   font-size: 16.5px;
-  opacity: 0.92;
+  color: #7a3b55;
   line-height: 1.6;
 }
+
 
 /* 2. INTERACTIVE TABS CARD */
 .rk-about-interactive {
