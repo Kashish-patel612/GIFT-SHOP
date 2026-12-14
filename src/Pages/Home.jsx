@@ -1,7 +1,18 @@
-
 import React from "react";
 import { Link } from "react-router-dom";
 import "./Home.css";
+
+const giftCategories = [
+  { id: 1, title: "Birthday Gifts 🎂", image: "/birthday.png" },
+  { id: 2, title: "Love Gifts ❤️", image: "/love.png" },
+  { id: 3, title: "Gift Hampers 🎁", image: "/hamper.png" },
+  { id: 4, title: "Anniversary Gifts 💍", image: "/anniversary.png" },
+  { id: 5, title: "Chocolate Boxes 🍫", image: "/chocolate.png" },
+  { id: 6, title: "Personalized Gifts 🖼️", image: "/personalized.png" },
+  { id: 7, title: "Teddy & Soft Toys 🧸", image: "/teddy.png" },
+  { id: 8, title: "Flower Bouquets 💐", image: "/flowers.png" },
+  { id: 9, title: "Festival Specials ✨", image: "/festival.png" },
+];
 
 function Home() {
   return (
@@ -35,7 +46,7 @@ function Home() {
         </div>
       </section>
 
-      {/* OUR BEAUTIFUL GIFT COLLECTION */}
+      {/* OUR BEAUTIFUL GIFT COLLECTION (9 Cards) */}
       <section className="rk-section rk-gift-section">
         <div className="rk-section-heading">
           <span>EXPLORE OUR SPECIAL COLLECTION</span>
@@ -44,31 +55,12 @@ function Home() {
         </div>
 
         <div className="rk-gift-grid">
-
-          <Link to="/products" className="rk-gift-card">
-            <h3>Birthday Gifts 🎂</h3>
-            <img
-              src="/birthday.png"
-              alt="Birthday Gifts"
-            />
-          </Link>
-
-          <Link to="/products" className="rk-gift-card">
-            <h3>Love Gifts ❤️</h3>
-            <img
-              src="/love.png"
-              alt="Love Gifts"
-            />
-          </Link>
-
-          <Link to="/products" className="rk-gift-card">
-            <h3>Gift Hampers 🎁</h3>
-            <img
-              src="/hamper.png"
-              alt="Gift Hampers"
-            />
-          </Link>
-
+          {giftCategories.map((item) => (
+            <Link to="/products" key={item.id} className="rk-gift-card">
+              <h3>{item.title}</h3>
+              <img src={item.image} alt={item.title} />
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -112,8 +104,45 @@ function Home() {
             <p>Thoughtfully selected gifts for your loved ones.</p>
           </div>
 
+          <div className="rk-feature-card">
+            <div>🚚</div>
+            <h3>Fast Delivery</h3>
+            <p>Quick and safe doorstep delivery right on time.</p>
+          </div>
+
+          <div className="rk-feature-card">
+            <div>💌</div>
+            <h3>Personal Touch</h3>
+            <p>Add custom love notes and personalized gift cards.</p>
+          </div>
+
+          <div className="rk-feature-card">
+            <div>💰</div>
+            <h3>Affordable Prices</h3>
+            <p>Best value gifts that fit every budget effortlessly.</p>
+          </div>
+
+          <div className="rk-feature-card">
+            <div>🎧</div>
+            <h3>24/7 Support</h3>
+            <p>Friendly customer support ready to help anytime.</p>
+          </div>
+
+          <div className="rk-feature-card">
+            <div>🔒</div>
+            <h3>Safe &amp; Secure</h3>
+            <p>100% secure checkout and reliable order handling.</p>
+          </div>
+
+          <div className="rk-feature-card">
+            <div>😊</div>
+            <h3>Happy Customers</h3>
+            <p>Trusted by hundreds of smiling gift senders.</p>
+          </div>
+
         </div>
       </section>
+
 
       {/* FINAL CTA */}
       <section className="rk-final-cta">

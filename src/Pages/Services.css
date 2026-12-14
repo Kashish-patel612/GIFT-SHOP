@@ -1,0 +1,386 @@
+.rk-services-page {
+  background-color: #fdf6f8;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  overflow-x: hidden;
+}
+
+/* 1. HERO BANNER */
+.rk-srv-banner {
+  background: linear-gradient(135deg, #6b1432 0%, #9c2b50 55%, #b54868 100%);
+  color: #ffffff;
+  text-align: center;
+  padding: 75px 20px 85px;
+}
+
+.rk-srv-banner-content {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.rk-srv-pill {
+  display: inline-block;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 6px 18px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.rk-srv-banner h1 {
+  font-size: 40px;
+  line-height: 1.25;
+  margin-bottom: 16px;
+}
+
+.rk-srv-banner h1 span {
+  color: #ffd54f;
+}
+
+.rk-srv-banner p {
+  font-size: 16px;
+  opacity: 0.92;
+  line-height: 1.6;
+}
+
+/* 2. SERVICES GRID SECTION */
+.rk-srv-section {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 65px 20px;
+}
+
+.rk-srv-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.rk-srv-heading span {
+  color: #b54868;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.rk-srv-heading h2 {
+  font-size: 34px;
+  color: #6b1432;
+  margin: 8px 0;
+}
+
+.rk-srv-heading p {
+  color: #666;
+  font-size: 15px;
+}
+
+/* 3x3 Grid */
+.rk-srv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+/* 3D Service Card */
+.rk-srv-card {
+  background: linear-gradient(145deg, #ffffff, #fdf6f8);
+  border-radius: 22px;
+  padding: 28px 24px;
+  border: 1.5px solid #f5dce3;
+  box-shadow: 0 12px 28px rgba(107, 20, 50, 0.08);
+  transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+}
+
+.rk-srv-card:hover {
+  transform: translateY(-12px) scale(1.02);
+  box-shadow: 0 22px 45px rgba(181, 72, 104, 0.22);
+  border-color: #d4af37;
+  background: #ffffff;
+}
+
+.rk-srv-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+/* 3D Floating Icon Box */
+.rk-srv-icon-3d {
+  width: 62px;
+  height: 62px;
+  background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  box-shadow: 
+    0 8px 18px rgba(181, 72, 104, 0.18),
+    inset 0 2px 4px rgba(255, 255, 255, 0.9);
+  transition: transform 0.4s ease;
+}
+
+.rk-srv-card:hover .rk-srv-icon-3d {
+  transform: rotateY(15deg) rotateX(10deg) scale(1.1);
+}
+
+.rk-srv-tag {
+  background: #fce8ee;
+  color: #b54868;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.8px;
+}
+
+.rk-srv-card h3 {
+  color: #6b1432;
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.rk-srv-card p {
+  color: #555;
+  font-size: 14.5px;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.rk-srv-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #f7e1e8;
+  padding-top: 15px;
+}
+
+.rk-srv-price {
+  font-weight: 700;
+  color: #6b1432;
+  font-size: 15px;
+}
+
+.rk-srv-btn {
+  background: #b54868;
+  color: #ffffff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+
+.rk-srv-btn:hover {
+  background: #6b1432;
+  transform: scale(1.05);
+}
+
+/* 3. PACKAGING TIERS */
+.rk-srv-packages {
+  background: #ffffff;
+  padding: 70px 20px;
+  border-top: 1px solid #f5dce3;
+}
+
+.rk-pkg-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.rk-pkg-card {
+  background: #fdf6f8;
+  border-radius: 24px;
+  padding: 35px 25px;
+  text-align: center;
+  border: 1.5px solid #f4d6df;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+  position: relative;
+}
+
+.rk-pkg-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 18px 35px rgba(181, 72, 104, 0.15);
+}
+
+.rk-pkg-card.featured {
+  background: linear-gradient(145deg, #ffffff, #fce8ee);
+  border: 2px solid #d4af37;
+  box-shadow: 0 15px 35px rgba(181, 72, 104, 0.16);
+  transform: scale(1.03);
+}
+
+.rk-popular-ribbon {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, #b54868, #6b1432);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 16px;
+  border-radius: 20px;
+  letter-spacing: 1px;
+}
+
+.rk-pkg-card h4 {
+  font-size: 21px;
+  color: #6b1432;
+  margin-bottom: 10px;
+}
+
+.rk-pkg-price {
+  font-size: 32px;
+  font-weight: 800;
+  color: #b54868;
+  margin-bottom: 20px;
+}
+
+.rk-pkg-card ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 25px;
+  text-align: left;
+}
+
+.rk-pkg-card ul li {
+  padding: 7px 0;
+  color: #444;
+  font-size: 14.5px;
+  border-bottom: 1px dashed #efd5dd;
+}
+
+.rk-pkg-btn {
+  display: inline-block;
+  padding: 11px 26px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  color: #6b1432;
+  border: 1.5px solid #6b1432;
+  transition: all 0.3s;
+}
+
+.rk-pkg-btn:hover,
+.rk-pkg-btn.solid {
+  background: #6b1432;
+  color: #ffffff;
+}
+
+/* 4. MODAL STYLING */
+.rk-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(50, 10, 25, 0.6);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 20px;
+}
+
+.rk-modal-box {
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 35px 28px;
+  max-width: 440px;
+  width: 100%;
+  position: relative;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+  border: 2px solid #f4bfd0;
+  text-align: center;
+}
+
+.rk-modal-close {
+  position: absolute;
+  top: 15px;
+  right: 18px;
+  background: #fce4ec;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #6b1432;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.rk-modal-box h3 {
+  color: #6b1432;
+  font-size: 24px;
+  margin: 12px 0 8px;
+}
+
+.rk-modal-box p {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.rk-modal-box form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rk-modal-box input,
+.rk-modal-box textarea {
+  padding: 12px 15px;
+  border-radius: 12px;
+  border: 1.5px solid #efd0da;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+.rk-modal-box input:focus,
+.rk-modal-box textarea:focus {
+  border-color: #b54868;
+}
+
+.rk-srv-submit {
+  background: linear-gradient(135deg, #b54868, #6b1432);
+  color: #fff;
+  border: none;
+  padding: 13px;
+  border-radius: 30px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .rk-srv-grid,
+  .rk-pkg-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .rk-pkg-card.featured {
+    transform: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .rk-srv-grid,
+  .rk-pkg-grid {
+    grid-template-columns: 1fr;
+  }
+  .rk-srv-banner h1 {
+    font-size: 30px;
+  }
+}

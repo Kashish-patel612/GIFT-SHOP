@@ -1,5 +1,5 @@
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./Products.css";
 
 const categories = [
@@ -203,6 +203,133 @@ Flowers: [
 function Products() {
   const [selected, setSelected] = useState("All");
 
+  const [dbProducts, setDbProducts] = useState([]);
+  const [editProduct, setEditProduct] = useState(null);
+
+  useEffect(() => {
+    fetch("http://localhost/rk-gift-shop-backend/get_products.php")
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error("Failed to fetch products");
+        }
+        return response.json();
+      })
+      .then((result) => {
+        if (result.status === "success") {
+          const formattedProducts = result.products
+          .filter((item) => item && item.id && item.product_name)
+          .map((item) => ({  
+            id: `db-${item.id}`,
+            databaseId: item.id,
+            name: item.product_name,
+            price: Number(item.price),
+            category: item.category,
+            image: item.image
+        }));
+
+          setDbProducts(formattedProducts);
+          console.log("Database Products:", formattedProducts);
+        }
+      })
+      .catch((error) => {
+        console.error("Backend Error:", error);
+      });
+  }, []);
+
+
+ const handleDelete = async (product) => {
+  if (!product.databaseId) {
+    alert("Product cannot be deleted.");
+    return;
+  }
+
+  const confirmDelete = window.confirm(
+    `Are you sure you want to delete ${product.name}?`
+  );
+
+  if (!confirmDelete) return;
+
+  try {
+    const response = await fetch(
+      "http://localhost/rk-gift-shop-backend/delete_product.php",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          id: product.databaseId
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (result.status === "success") {
+      setDbProducts((prev) =>
+        prev.filter(
+          (item) => item.databaseId !== product.databaseId
+        )
+      );
+
+      alert("Product deleted successfully!");
+    } else {
+      alert(result.message || "Delete failed!");
+    }
+  } catch (error) {
+    console.error("Delete Error:", error);
+    alert("Something went wrong!");
+  }
+};
+
+const handleUpdate = async () => {
+  if (!editProduct) return;
+
+  try {
+    const response = await fetch(
+      "http://localhost/rk-gift-shop-backend/update_product.php",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          id: editProduct.databaseId,
+          product_name: editProduct.name,
+          price: Number(editProduct.price),
+          category: editProduct.category,
+          image: editProduct.image
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (result.status === "success") {
+      setDbProducts((prev) =>
+        prev.map((item) =>
+          item.databaseId === editProduct.databaseId
+            ? {
+                ...editProduct,
+                price: Number(editProduct.price)
+              }
+            : item
+        )
+      );
+
+      setEditProduct(null);
+
+      alert("Product updated successfully!");
+    } else {
+      alert(result.message || "Update failed!");
+    }
+
+  } catch (error) {
+    console.error("Update Error:", error);
+    alert("Something went wrong!");
+  }
+};
+
   const products = Object.entries(data).flatMap(([category, items]) =>
     items.map((item, index) => ({
       id: `${category}-${index}`,
@@ -213,10 +340,27 @@ function Products() {
     }))
   );
 
-  const filtered =
+const allProducts = [
+  ...products.filter(
+    (p) =>
+      p &&
+      p.name &&
+      !dbProducts.some(
+        (db) =>
+          db &&
+          db.name &&
+          db.name.toLowerCase() === p.name.toLowerCase()
+      )
+  ),
+  ...dbProducts.filter((db) => db && db.name)
+];
+  
+const filtered =
     selected === "All"
-      ? products
-      : products.filter((product) => product.category === selected);
+      ? allProducts
+      : allProducts.filter(
+        (product) => product.category === selected
+      );
 
   return (
     <div className="products-page">
@@ -250,8 +394,8 @@ function Products() {
         </p>
 
         <div className="row g-4">
-          {filtered.map((product) => (
-            <div className="col-lg-3 col-md-4 col-sm-6" key={product.id}>
+          {filtered.filter((product) => product && product.name).map((product) => (
+              <div className="col-lg-3 col-md-4 col-sm-6" key={product.id}>
               <div className="product-card">
                 <div className="product-img-box">
                   <img
@@ -281,6 +425,94 @@ function Products() {
                   >
                     Buy Now
                   </button>
+
+                  
+{product.databaseId && (
+  <>
+    <button
+      className="edit-btn"
+      onClick={() => setEditProduct({ ...product })}
+    >
+      Edit Product
+    </button>
+
+    <button
+      className="delete-btn"
+      onClick={() => handleDelete(product)}
+    >
+      Delete Product
+    </button>
+  </>
+)}
+
+{editProduct &&
+  editProduct.databaseId &&
+  editProduct.databaseId === product.databaseId && (
+  <div className="edit-form">
+    <h5>Edit Product</h5>
+
+    <input
+      type="text"
+      placeholder="Product Name"
+      value={editProduct.name}
+      onChange={(e) =>
+        setEditProduct({
+          ...editProduct,
+          name: e.target.value
+        })
+      }
+    />
+
+    <input
+      type="number"
+      placeholder="Price"
+      value={editProduct.price}
+      onChange={(e) =>
+        setEditProduct({
+          ...editProduct,
+          price: e.target.value
+        })
+      }
+    />
+
+    <select
+      value={editProduct.category}
+      onChange={(e) =>
+        setEditProduct({
+          ...editProduct,
+          category: e.target.value
+        })
+      }
+    >
+      {categories.map((category) => (
+        <option key={category} value={category}>
+          {category}
+        </option>
+      ))}
+    </select>
+
+    <input
+      type="text"
+      placeholder="Image URL"
+      value={editProduct.image || ""}
+      onChange={(e) =>
+        setEditProduct({
+          ...editProduct,
+          image: e.target.value
+        })
+      }
+    />
+
+    <button onClick={handleUpdate}>
+      Update Product
+    </button>
+
+    <button onClick={() => setEditProduct(null)}>
+      Cancel
+    </button>
+  </div>
+)}
+
                 </div>
               </div>
             </div>

@@ -1,4 +1,3 @@
-
 import React from "react";
 import { Link } from "react-router-dom";
 import "./Header.css";
@@ -6,10 +5,6 @@ import "./Header.css";
 function Header() {
   return (
     <div className="fixed-header">
-
-      <div className="top-line">
-        Welcome to RK Gift Shop | Make Every Moment Special
-      </div>
 
       <nav className="custom-header">
         <div className="header-container">
@@ -37,6 +32,10 @@ function Header() {
 
         </div>
       </nav>
+
+      <div className="top-line">
+        Welcome to RK Gift Shop | Make Every Moment Special
+      </div>
 
     </div>
   );

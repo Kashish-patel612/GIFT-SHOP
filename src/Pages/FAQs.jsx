@@ -1,10 +1,11 @@
-
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "./FAQs.css";
 
 function FAQs() {
   const [category, setCategory] = useState("All");
+  const [searchQuery, setSearchQuery] = useState("");
+  const [openIndex, setOpenIndex] = useState(0);
 
   const categories = [
     "All",
@@ -17,7 +18,6 @@ function FAQs() {
   ];
 
   const faqs = [
-    // ORDERS
     {
       category: "Orders",
       question: "How can I place an order?",
@@ -43,8 +43,6 @@ function FAQs() {
       question: "Will I receive an order confirmation?",
       answer: "Our team will confirm your order and share the available order details with you."
     },
-
-    // PRODUCTS
     {
       category: "Products",
       question: "What types of gifts are available?",
@@ -70,8 +68,6 @@ function FAQs() {
       question: "Can I see product photos before ordering?",
       answer: "Yes! You can check the product photos and details before confirming your purchase."
     },
-
-    // PAYMENT
     {
       category: "Payment",
       question: "Which payment methods do you accept?",
@@ -92,8 +88,6 @@ function FAQs() {
       question: "Are there any additional charges?",
       answer: "Any delivery fees or additional charges will be communicated before order confirmation."
     },
-
-    // DELIVERY
     {
       category: "Delivery",
       question: "Do you provide home delivery?",
@@ -119,8 +113,6 @@ function FAQs() {
       question: "Can I track my gift order?",
       answer: "Contact our team for the latest updates about your order and delivery status."
     },
-
-    // CUSTOMIZATION
     {
       category: "Customization",
       question: "Can I personalize a gift?",
@@ -141,8 +133,6 @@ function FAQs() {
       question: "Can I create a customized gift hamper?",
       answer: "Yes! You can discuss your preferred items, theme and budget with our team."
     },
-
-    // RETURNS
     {
       category: "Returns",
       question: "Can I return a purchased gift?",
@@ -170,126 +160,120 @@ function FAQs() {
     }
   ];
 
-  const filteredFaqs =
-    category === "All"
-      ? faqs
-      : faqs.filter((faq) => faq.category === category);
+  const filteredFaqs = faqs.filter((faq) => {
+    const matchesCategory = category === "All" || faq.category === category;
+    const matchesSearch =
+      faq.question.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      faq.answer.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchesCategory && matchesSearch;
+  });
+
+  const toggleItem = (idx) => {
+    setOpenIndex(openIndex === idx ? null : idx);
+  };
 
   return (
-    <>
+    <div className="faq-page">
       {/* HERO SECTION */}
-      <section className="gift-faq-hero text-center text-white">
-        <div className="container py-5">
-          <span className="badge bg-warning text-dark px-3 py-2 mb-3">
-            🎁 RK GIFT SHOP
-          </span>
-
-          <h1 className="display-3 fw-bold">
-            Frequently Asked Questions
-          </h1>
-
-          <p className="lead mt-3">
-            Everything you need to know about gifting happiness!
-          </p>
-
-          <Link to="/" className="btn btn-warning rounded-pill px-4 mt-3">
+      <section className="gift-faq-hero">
+        <div className="hero-inner">
+          <span className="badge">🎁 RK GIFT SHOP HELP CENTER</span>
+          <h1>Frequently Asked Questions</h1>
+          <p>Everything you need to know about gifting happiness!</p>
+          <Link to="/products" className="btn">
             Explore Gifts →
           </Link>
         </div>
       </section>
 
-      {/* FAQ INTRO */}
-      <section className="container py-5">
-        <div className="text-center mb-5">
-          <p className="text-danger fw-bold">WE ARE HERE FOR YOU</p>
-          <h2 className="fw-bold">Got Questions? We Have Answers!</h2>
-          <p className="text-muted">
-            Find answers about products, orders, delivery and personalized gifts.
-          </p>
+      {/* MAIN CONTENT */}
+      <section className="faq-main-container">
+        <div className="faq-intro">
+          <span className="faq-sub">WE ARE HERE FOR YOU</span>
+          <h2>Got Questions? We Have Answers!</h2>
+          <p>Find quick answers about products, orders, delivery and personalized gifts.</p>
+
+          {/* SEARCH INPUT */}
+          <div className="faq-search-wrapper">
+            <input
+              type="text"
+              placeholder="🔍 Search any question (e.g., delivery, photo frame, hamper)..."
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setOpenIndex(0);
+              }}
+            />
+          </div>
         </div>
 
         {/* CATEGORY FILTER */}
-        <div className="d-flex flex-wrap justify-content-center gap-2 mb-5">
+        <div className="faq-category-bar">
           {categories.map((item) => (
             <button
               key={item}
-              onClick={() => setCategory(item)}
-              className={`btn rounded-pill px-4 ${
-                category === item
-                  ? "btn-danger"
-                  : "btn-outline-danger"
-              }`}
+              onClick={() => {
+                setCategory(item);
+                setOpenIndex(0);
+              }}
+              className={`gift-faq-category ${category === item ? "active" : ""}`}
             >
               {item}
             </button>
           ))}
         </div>
 
-        {/* ACCORDION QUESTIONS */}
-        <div className="row justify-content-center">
-          <div className="col-lg-10">
-            <div className="accordion" id="giftFaqAccordion">
-
-              {filteredFaqs.map((faq, index) => (
+        {/* 2-COLUMN 3D ACCORDION GRID */}
+        <div className="faq-grid-wrapper">
+          {filteredFaqs.length > 0 ? (
+            filteredFaqs.map((faq, index) => {
+              const isOpen = openIndex === index;
+              const num = index + 1 < 10 ? `0${index + 1}` : index + 1;
+              return (
                 <div
-                  className="accordion-item gift-faq-item mb-3"
+                  className={`gift-faq-item ${isOpen ? "is-open" : ""}`}
                   key={faq.question}
                 >
-                  <h2 className="accordion-header">
-                    <button
-                      className={`accordion-button ${
-                        index !== 0 ? "collapsed" : ""
-                      }`}
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target={`#giftQuestion${index}`}
-                      aria-expanded={index === 0}
-                      aria-controls={`giftQuestion${index}`}
-                    >
-                      <span className="text-danger fw-bold me-3">
-                        Q{index + 1}.
-                      </span>
-                      {faq.question}
-                    </button>
-                  </h2>
-
-                  <div
-                    id={`giftQuestion${index}`}
-                    className={`accordion-collapse collapse ${
-                      index === 0 ? "show" : ""
-                    }`}
-                    data-bs-parent="#giftFaqAccordion"
+                  <button
+                    type="button"
+                    onClick={() => toggleItem(index)}
+                    className="faq-q-btn"
                   >
-                    <div className="accordion-body text-muted">
-                      {faq.answer}
+                    <div className="faq-q-title">
+                      <span className="faq-num-badge">{num}</span>
+                      <span>{faq.question}</span>
                     </div>
-                  </div>
+                    <span className="faq-toggle-icon">{isOpen ? "−" : "+"}</span>
+                  </button>
+
+                  {isOpen && (
+                    <div className="faq-a-body">
+                      <span className="faq-cat-chip">{faq.category}</span>
+                      <p>{faq.answer}</p>
+                    </div>
+                  )}
                 </div>
-              ))}
-
+              );
+            })
+          ) : (
+            <div className="faq-empty-box">
+              <p>No matching questions found. Try another keyword or contact us directly!</p>
             </div>
-          </div>
+          )}
         </div>
-      </section>
 
-      {/* CONTACT CTA */}
-      <section className="container pb-5">
-        <div className="gift-faq-cta text-center text-white rounded-4 p-5">
-          <h2 className="fw-bold">Still Have Questions? 💝</h2>
-
-          <p className="mt-3">
-            Need help choosing the perfect gift? We are happy to help!
+        {/* BOTTOM CTA */}
+        <div className="gift-faq-cta">
+          <h2>Still Have Questions?</h2>
+          <p>
+            We are always happy to help you choose the perfect gift for your loved ones!
           </p>
-
-          <Link
-            to="/contact"
-            className="btn btn-warning rounded-pill px-5 mt-2"
-          >
-            Contact Us →
+          <Link to="/contact" className="btn">
+            Contact Us Today →
           </Link>
         </div>
       </section>
-    </>
+    </div>
   );
 }
 
