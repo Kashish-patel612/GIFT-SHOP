@@ -1,147 +1,352 @@
 
-/* MAIN HEADER */
-.fixed-header {
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* MAIN HEADER - FIXED */
+.rk-header {
+  width: 100%;
+  background: #ffffff;
   position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
   z-index: 9999;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 3px 12px rgba(190, 0, 90, 0.10);
 }
 
-/* TOP LINE */
-.top-line {
-  background: #f8dce8;
-  color: #753451;
-  text-align: center;
-  padding: 8px;
-  font-weight: 600;
-  font-size: 14px;
+/* PAGE SPACE FOR FIXED HEADER */
+body {
+  padding-top: 150px;
 }
 
-/* NAVBAR */
-.custom-header {
-  background: #fff8f0;
-  width: 100%;
-  box-shadow: 0 3px 12px rgba(112, 35, 68, 0.15);
-  border-bottom: 3px solid #f5dcae;
-}
-
-.header-container {
-  max-width: 1300px;
-  margin: auto;
-  padding: 10px 20px;
+/* FIRST ROW */
+.rk-topbar {
+  min-height: 88px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 22px;
+  padding: 10px 25px;
+  background: #fff;
+  border-bottom: 1px solid #f7c5dc;
+}
+
+/* HAMBURGER */
+.rk-menu-btn {
+  border: none;
+  background: transparent;
+  color: #c00060;
+  font-size: 38px;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
 }
 
 /* LOGO */
-.brand {
+.rk-logo {
   display: flex;
   align-items: center;
-  gap: 12px;
-  text-decoration: none !important;
-  flex-shrink: 0;
-}
-
-.brand img {
-  width: 72px;
-  height: 72px;
-  object-fit: contain;
-  border-radius: 50%;
-  background: #fff;
-  padding: 5px;
-  border: 3px solid #f5dcae;
-  box-shadow: 0 4px 12px rgba(112, 35, 68, 0.18);
-}
-
-/* BRAND NAME */
-.brand-name {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-family: Arial, sans-serif;
-  font-size: 22px;
-  font-weight: 800;
+  gap: 8px;
+  color: #c00060;
+  text-decoration: none;
+  font-family: Georgia, serif;
+  font-size: 30px;
+  font-weight: bold;
+  font-style: italic;
   white-space: nowrap;
 }
 
-.brand-name .brand-rk {
-  color: #b83280 !important;
+.rk-gift-icon {
+  font-size: 38px;
 }
 
-.brand-name .brand-gold {
-  color: #b47a36 !important;
+.rk-logo-heart {
+  font-size: 35px;
 }
 
-/* NAVIGATION LINKS */
-.nav-menu {
+/* SEARCH BAR */
+.rk-search {
+  flex: 1;
+  max-width: 650px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  border: 2px solid #f5b5d3;
+  border-radius: 30px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.rk-search input {
+  width: 100%;
+  height: 100%;
+  border: none;
+  outline: none;
+  padding: 0 20px;
+  font-size: 16px;
+}
+
+.rk-search button {
+  border: none;
+  background: transparent;
+  color: #c00060;
+  font-size: 32px;
+  padding: 0 18px;
+  cursor: pointer;
+}
+
+/* WISHLIST AND CART */
+.rk-header-icon {
+  position: relative;
+  color: #c00060;
+  text-decoration: none;
+  font-size: 35px;
+  line-height: 1;
+  padding: 5px;
+}
+
+.rk-header-icon small {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 20px;
+  height: 20px;
+  padding: 2px 5px;
+  border-radius: 20px;
+  background: #d00065;
+  color: white;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* PROFILE */
+.rk-profile-btn {
+  width: 42px;
+  height: 42px;
+  border: none;
+  border-radius: 50%;
+  background: #c00060;
+  color: white;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+/* SECOND ROW NAVIGATION */
+.rk-nav {
+  min-height: 62px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  flex-wrap: wrap;
+  gap: 12px;
+  flex-wrap: nowrap;
+  background: #ffe3ef;
+  padding: 8px 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-.nav-menu a {
+.rk-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.rk-nav a {
+  color: #321522;
   text-decoration: none;
-  color: #753451 !important;
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 600;
-  white-space: nowrap;
-  transition: all 0.3s ease;
-}
-
-.nav-menu a:hover {
-  color: #c07093 !important;
-}
-
-/* CONTACT BUTTON */
-.nav-menu .contact-btn {
-  background: #b83280;
-  color: #fff !important;
   padding: 10px 17px;
   border-radius: 25px;
-  font-weight: bold;
-  box-shadow: 0 3px 8px rgba(184, 50, 128, 0.2);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: 0.3s;
 }
 
-.nav-menu .contact-btn:hover {
-  background: #753451;
-  color: #fff !important;
-  transform: translateY(-2px);
+.rk-nav a:hover,
+.rk-nav a:focus {
+  background: #c00060;
+  color: white;
+}
+
+/* SIDE MENU OVERLAY */
+.rk-menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+/* SIDE MENU */
+.rk-side-menu {
+  width: 290px;
+  max-width: 85%;
+  height: 100%;
+  background: #fff0f6;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 4px 0 15px rgba(0, 0, 0, 0.15);
+  overflow-y: auto;
+}
+
+.rk-side-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #c00060;
+  border-bottom: 1px solid #f3b5d0;
+  padding-bottom: 15px;
+  margin-bottom: 12px;
+}
+
+.rk-side-heading h2 {
+  font-size: 21px;
+  margin: 0;
+}
+
+.rk-side-heading button {
+  border: none;
+  background: transparent;
+  color: #c00060;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.rk-side-menu > a {
+  color: #52223a;
+  text-decoration: none;
+  font-size: 17px;
+  padding: 13px;
+  border-radius: 8px;
+}
+
+.rk-side-menu > a:hover {
+  background: #c00060;
+  color: white;
 }
 
 /* TABLET */
-@media (max-width: 1000px) {
-  .header-container {
-    flex-direction: column;
+@media (max-width: 900px) {
+  .rk-topbar {
     gap: 12px;
+    padding: 10px 15px;
   }
 
-  .nav-menu {
-    justify-content: center;
-    padding-bottom: 8px;
+  .rk-logo {
+    font-size: 23px;
+  }
+
+  .rk-gift-icon {
+    font-size: 30px;
+  }
+
+  .rk-nav {
+    gap: 5px;
+  }
+
+  .rk-nav a {
+    font-size: 15px;
+    padding: 9px 12px;
   }
 }
 
 /* MOBILE */
 @media (max-width: 600px) {
-  .brand img {
-    width: 60px;
-    height: 60px;
+  body {
+    padding-top: 118px;
   }
 
-  .brand-name {
+  .rk-topbar {
+    min-height: 70px;
+    gap: 9px;
+    padding: 8px;
+  }
+
+  .rk-menu-btn {
+    font-size: 29px;
+  }
+
+  .rk-logo {
+    font-size: 17px;
+    gap: 3px;
+  }
+
+  .rk-gift-icon {
+    font-size: 23px;
+  }
+
+  .rk-logo-heart {
+    display: none;
+  }
+
+  .rk-search {
+    height: 38px;
+    min-width: 65px;
+  }
+
+  .rk-search input {
+    padding: 0 8px;
+    font-size: 11px;
+  }
+
+  .rk-search button {
+    font-size: 23px;
+    padding: 0 8px;
+  }
+
+  .rk-header-icon {
+    font-size: 25px;
+    padding: 3px;
+  }
+
+  .rk-header-icon small {
+    min-width: 16px;
+    height: 16px;
+    font-size: 10px;
+  }
+
+  .rk-profile-btn {
+    width: 30px;
+    height: 30px;
     font-size: 19px;
   }
 
-  .nav-menu {
-    gap: 12px;
+  .rk-nav {
+    min-height: 48px;
+    justify-content: flex-start;
+    gap: 3px;
+    padding: 5px;
   }
 
-  .nav-menu a {
-    font-size: 13px;
+  .rk-nav a {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+  .rk-topbar {
+    gap: 6px;
+    padding: 6px;
+  }
+
+  .rk-logo {
+    font-size: 14px;
+  }
+
+  .rk-gift-icon {
+    font-size: 19px;
+  }
+
+  .rk-search input {
+    font-size: 10px;
+  }
+
+  .rk-header-icon {
+    font-size: 22px;
   }
 }

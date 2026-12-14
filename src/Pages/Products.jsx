@@ -1,8 +1,14 @@
+<<<<<<< HEAD
 
 import React, { useState, useEffect } from "react";
+=======
+import React, { useState } from "react";
+>>>>>>> 84fe8bab3ab3d1dd06ad2bb8fd6567221900447d
 import "./Products.css";
+import { useShop } from "../Context/ShopContext";
 
-const categories = [
+
+export const categories = [
   "Birthday",
   "Chocolate",
   "Flowers",
@@ -12,7 +18,7 @@ const categories = [
   "Handmade Decoration"
 ];
 
-const data = {
+export const data = {
   Birthday: [
     ["Birthday Gift Box", 899],
     ["Explosion Box", 999],
@@ -25,6 +31,7 @@ const data = {
     ["Birthday Hamper", 1199],
     ["Mini Gift Box", 399]
   ],
+
   Chocolate: [
     ["Chocolate Bouquet", 599],
     ["Chocolate Basket", 899],
@@ -37,6 +44,7 @@ const data = {
     ["Chocolate Tray", 749],
     ["Mini Chocolate Hamper", 399]
   ],
+
   Flowers: [
     ["Paper Rose Bouquet", 499],
     ["Crochet Flower Bouquet", 899],
@@ -62,6 +70,7 @@ const data = {
     ["Cute Teddy Hamper", 1099],
     ["Personalized Teddy", 999]
   ],
+
   Personalized: [
     ["Customized Photo Frame", 399],
     ["Memory Book", 599],
@@ -74,6 +83,7 @@ const data = {
     ["Customized Frame", 549],
     ["Love Letter Box", 449]
   ],
+
   "Gift Hampers": [
     ["Premium Gift Hamper", 1499],
     ["Birthday Basket", 999],
@@ -86,8 +96,6 @@ const data = {
     ["Luxury Gift Basket", 1599],
     ["Customized Hamper", 1399]
   ],
-
-  
 
   "Handmade Decoration": [
     ["Paper Lantern", 299],
@@ -104,7 +112,7 @@ const data = {
 };
 
 
-const imageCollections = {
+export const imageCollections = {
   Birthday: [
     "https://chocomagic.in/wp-content/uploads/2026/03/IMG_20230516_072901-1.webp",
     "https://chocomagic.in/wp-content/uploads/2026/03/IMG_20240123_221347-1-918x1024.webp",
@@ -131,78 +139,78 @@ const imageCollections = {
     "https://chocomagic.in/wp-content/uploads/2026/01/IMG_20250514_054906-1-768x1024.webp"
   ],
 
-Flowers: [
-  "https://bloomsinribbon.com/_next/image?q=75&url=%2Fimages%2Fcollections%2Fbirthday-joy.webp&w=1920",
-  "https://asset.bloomnation.com/c_pad%2Cd_vendor%3Aglobal%3Acatalog%3Aproduct%3Aimage.png%2Cf_auto%2Cfl_preserve_transparency%2Cq_auto/v1753383253/vendor/10646/catalog/product/2/0/20250724115410_file_68821ee257b1c",
-  "https://asset.bloomnation.com/c_fill%2Cd_vendor%3Aglobal%3Acatalog%3Aproduct%3Aimage.png%2Cf_auto%2Cfl_preserve_transparency%2Ch_2000%2Cq_auto%2Cw_2000/v1772711430/vendor/6784/catalog/product/2/0/20250709182404_file_686eb3c4500af",
-  "https://cennetcicek.com/assets/karisik-buketler-banner-DMNG4pik.jpg",
-  "https://unsplash.com/photos/0IsBu45B3T8/download?force=true",
-  "https://images.myglobalflowers.com/d2841ad2-5eec-40a2-6f8b-bb52bd045300/large",
-  "https://unsplash.com/photos/s3AFTBZ3cnc/download?force=true",
-  "https://asset.bloomnation.com/c_pad%2Cd_vendor%3Aglobal%3Acatalog%3Aproduct%3Aimage.png%2Cf_auto%2Cfl_preserve_transparency%2Cq_auto/v1605432384/vendor/7040/catalog/product/2/0/20200304071221_file_5e5ffd952a9e3_5e5ffe3625522.png",
-  "https://unsplash.com/photos/s3AFTBZ3cnc/download?force=true",
-  "https://unsplash.com/photos/0tSdTCEadTE/download?force=true"
-],
+  Flowers: [
+    "https://bloomsinribbon.com/_next/image?q=75&url=%2Fimages%2Fcollections%2Fbirthday-joy.webp&w=1920",
+    "https://asset.bloomnation.com/c_pad%2Cd_vendor%3Aglobal%3Acatalog%3Aproduct%3Aimage.png%2Cf_auto%2Cfl_preserve_transparency%2Cq_auto/v1753383253/vendor/10646/catalog/product/2/0/20250724115410_file_68821ee257b1c",
+    "https://asset.bloomnation.com/c_fill%2Cd_vendor%3Aglobal%3Acatalog%3Aproduct%3Aimage.png%2Cf_auto%2Cfl_preserve_transparency%2Ch_2000%2Cq_auto%2Cw_2000/v1772711430/vendor/6784/catalog/product/2/0/20250709182404_file_686eb3c4500af",
+    "https://cennetcicek.com/assets/karisik-buketler-banner-DMNG4pik.jpg",
+    "https://unsplash.com/photos/0IsBu45B3T8/download?force=true",
+    "https://images.myglobalflowers.com/d2841ad2-5eec-40a2-6f8b-bb52bd045300/large",
+    "https://unsplash.com/photos/s3AFTBZ3cnc/download?force=true",
+    "https://asset.bloomnation.com/c_pad%2Cd_vendor%3Aglobal%3Acatalog%3Aproduct%3Aimage.png%2Cf_auto%2Cfl_preserve_transparency%2Cq_auto/v1605432384/vendor/7040/catalog/product/2/0/20200304071221_file_5e5ffd952a9e3_5e5ffe3625522.png",
+    "https://unsplash.com/photos/s3AFTBZ3cnc/download?force=true",
+    "https://unsplash.com/photos/0tSdTCEadTE/download?force=true"
+  ],
 
+  "Teddy Bear": [
+    "https://emilypatterns.com/cdn/shop/files/1420_0.jpg?v=1753983700",
+    "https://i.etsystatic.com/48041677/r/il/ed1628/6261807195/il_1080xN.6261807195_peux.jpg",
+    "https://cdn11.bigcommerce.com/s-tgrcca6nho/images/stencil/1280w/products/68390/144713/Crochet-Flower-Gift-Basket-With-White-Teddy-Heart-Balloon-SK-1497_144712__66397.1765451358.jpg",
+    "https://i.etsystatic.com/19902998/r/il/87d8fc/6723186211/il_1080xN.6723186211_28fz.jpg",
+    "https://i.etsystatic.com/63971867/r/il/02adce/7681442268/il_fullxfull.7681442268_g7xt.jpg",
+    "https://i.etsystatic.com/65294015/r/il/4d1d51/7918933060/il_794xN.7918933060_871w.jpg",
+    "https://images-static.nykaa.com/media/catalog/product/a/d/ad8d504VD1148_5.jpg?tr=w-500",
+    "https://cdn11.bigcommerce.com/s-tgrcca6nho/images/stencil/1280w/products/68390/144713/Crochet-Flower-Gift-Basket-With-White-Teddy-Heart-Balloon-SK-1497_144712__66397.1765451358.jpg",
+    "https://www.craftingpattern.com/cdn/shop/files/3_9d2b9225-9e73-4506-b41b-870fae8d85d9.png?v=1768661114&width=1445",
+    "https://i.etsystatic.com/65294015/r/il/4d1d51/7918933060/il_794xN.7918933060_871w.jpg"
+  ],
 
- "Teddy Bear": [
-  "https://emilypatterns.com/cdn/shop/files/1420_0.jpg?v=1753983700",
-  "https://i.etsystatic.com/48041677/r/il/ed1628/6261807195/il_1080xN.6261807195_peux.jpg",
-  "https://cdn11.bigcommerce.com/s-tgrcca6nho/images/stencil/1280w/products/68390/144713/Crochet-Flower-Gift-Basket-With-White-Teddy-Heart-Balloon-SK-1497_144712__66397.1765451358.jpg",
-  "https://i.etsystatic.com/19902998/r/il/87d8fc/6723186211/il_1080xN.6723186211_28fz.jpg",
-  "https://i.etsystatic.com/63971867/r/il/02adce/7681442268/il_fullxfull.7681442268_g7xt.jpg",
-  "https://i.etsystatic.com/65294015/r/il/4d1d51/7918933060/il_794xN.7918933060_871w.jpg",
-  "https://images-static.nykaa.com/media/catalog/product/a/d/ad8d504VD1148_5.jpg?tr=w-500",
-  "https://cdn11.bigcommerce.com/s-tgrcca6nho/images/stencil/1280w/products/68390/144713/Crochet-Flower-Gift-Basket-With-White-Teddy-Heart-Balloon-SK-1497_144712__66397.1765451358.jpg",
-  "https://www.craftingpattern.com/cdn/shop/files/3_9d2b9225-9e73-4506-b41b-870fae8d85d9.png?v=1768661114&width=1445",
-  "https://i.etsystatic.com/65294015/r/il/4d1d51/7918933060/il_794xN.7918933060_871w.jpg"
-],
+  Personalized: [
+    "https://i.etsystatic.com/22105013/r/il/282d4c/3422625970/il_fullxfull.3422625970_e5do.jpg",
+    "https://i.etsystatic.com/24295433/r/il/df5e05/3521711964/il_fullxfull.3521711964_p2xl.jpg",
+    "https://i.etsystatic.com/61976532/r/il/937a2a/7966638955/il_794xN.7966638955_e2be.jpg",
+    "https://heart2heartgifts.in/wp-content/uploads/2023/04/WhatsApp-Image-2023-04-12-at-1.57.57-PM-3-1.webp",
+    "https://mossandtwine.com/img/image2_birthday-box-for-boyfriend-ideas_handwritten-love-notes.jpg",
+    "https://cdn11.bigcommerce.com/s-7f9rxjod7c/images/stencil/1280x1280/products/438046/1111870/GBOOKMAPLEPORT277__81967.1707925621.jpg?c=2&imbypass=on",
+    "https://www.personalizationmall.com/cat_image/600/54951-157088-250519122356.jpg",
+    "https://www.foreveraffection.com/cdn/shop/files/Exploding_Box-Black.jpg?v=1763388571",
+    "https://cdn.notonthehighstreet.com/fs/c8/9b/f7b7-f2af-4291-9bbc-08fe56c59844/original_personalised-wedding-frame.jpg",
+    "https://i.etsystatic.com/53772178/r/il/b015a0/6496630744/il_600x600.6496630744_hx1j.jpg"
+  ],
 
-    Personalized: [
-  "https://i.etsystatic.com/22105013/r/il/282d4c/3422625970/il_fullxfull.3422625970_e5do.jpg",
-  "https://i.etsystatic.com/24295433/r/il/df5e05/3521711964/il_fullxfull.3521711964_p2xl.jpg",
-  "https://i.etsystatic.com/61976532/r/il/937a2a/7966638955/il_794xN.7966638955_e2be.jpg",
-  "https://heart2heartgifts.in/wp-content/uploads/2023/04/WhatsApp-Image-2023-04-12-at-1.57.57-PM-3-1.webp",
-  "https://mossandtwine.com/img/image2_birthday-box-for-boyfriend-ideas_handwritten-love-notes.jpg",
-  "https://cdn11.bigcommerce.com/s-7f9rxjod7c/images/stencil/1280x1280/products/438046/1111870/GBOOKMAPLEPORT277__81967.1707925621.jpg?c=2&imbypass=on",
-  "https://www.personalizationmall.com/cat_image/600/54951-157088-250519122356.jpg",
-  "https://www.foreveraffection.com/cdn/shop/files/Exploding_Box-Black.jpg?v=1763388571",
-  "https://cdn.notonthehighstreet.com/fs/c8/9b/f7b7-f2af-4291-9bbc-08fe56c59844/original_personalised-wedding-frame.jpg",
-  "https://i.etsystatic.com/53772178/r/il/b015a0/6496630744/il_600x600.6496630744_hx1j.jpg"
-],
+  "Gift Hampers": [
+    "https://bloomsandbeyond.shop/assets/home-studio-hamper.png",
+    "https://cdn1.igp.com/f_auto%2Cq_auto%2Ct_pnopt20prodlp/products/p-sweet-birthday-celebration-basket-275799-m.jpg",
+    "https://healthyhampers.com.au/cdn/shop/articles/Gift_Mum_a_Day_of_Healthy_Rejuvenation_with_Healthy_Mother_s_Day_Gifts.jpg?v=1775384392&width=2048",
+    "https://confettigifts.in/cdn/shop/products/IMG_4954.jpg?v=1717745557&width=720",
+    "https://i.etsystatic.com/48786431/r/il/028769/6172652691/il_570xN.6172652691_e5bm.jpg",
+    "https://www.fnp.com/images/pr/l/v20240109125643/love-treasures-for-her-gift-box_6.jpg",
+    "https://www.baskilicious.com/cdn/shop/files/gifts-2024-02-16T131637.536_1024x1024.png?v=1708075278",
+    "https://www.eternalflowers.in/cdn/shop/files/StaySweetBirthdayGiftHamper01.jpg?v=1706609166",
+    "https://www.lushflowerco.com.au/images/products/riwvspcqid.jpg",
+    "https://www.celebrationbox.co.nz/cdn/shop/files/PamperHer_5800x.png?v=1762987452"
+  ],
 
- "Gift Hampers": [
-  
-  "https://bloomsandbeyond.shop/assets/home-studio-hamper.png",
-  "https://cdn1.igp.com/f_auto%2Cq_auto%2Ct_pnopt20prodlp/products/p-sweet-birthday-celebration-basket-275799-m.jpg",
-  "https://healthyhampers.com.au/cdn/shop/articles/Gift_Mum_a_Day_of_Healthy_Rejuvenation_with_Healthy_Mother_s_Day_Gifts.jpg?v=1775384392&width=2048",
-  "https://confettigifts.in/cdn/shop/products/IMG_4954.jpg?v=1717745557&width=720",
-  "https://i.etsystatic.com/48786431/r/il/028769/6172652691/il_570xN.6172652691_e5bm.jpg",
-  "https://www.fnp.com/images/pr/l/v20240109125643/love-treasures-for-her-gift-box_6.jpg",
-  "https://www.baskilicious.com/cdn/shop/files/gifts-2024-02-16T131637.536_1024x1024.png?v=1708075278",
-  "https://www.eternalflowers.in/cdn/shop/files/StaySweetBirthdayGiftHamper01.jpg?v=1706609166",
-  "https://www.lushflowerco.com.au/images/products/riwvspcqid.jpg",
-  "https://www.celebrationbox.co.nz/cdn/shop/files/PamperHer_5800x.png?v=1762987452"
-],
-   
-"Handmade Decoration": [
-  
-  "https://beadsjoycrafts.com/cdn/shop/files/multicolor-paper-lampshade-loktapaper_a82f364e-d57d-4325-b3a0-82ffdaa8fb6e_512x512.png?v=1747515903",
-  "https://lornaandlila.com.au/cdn/shop/products/image_83b2ff0a-6b5c-4c96-8c97-5cc0808c2186_2400x2400.jpg?v=1635131792",
-  "https://i.etsystatic.com/22438978/c/2250/2250/0/230/il/22dc27/3181165547/il_800x800.3181165547_40a2.jpg",
-  "https://i.pinimg.com/736x/2f/fd/65/2ffd652101af814b851f3a214604e574.jpg",
-  "https://i0.wp.com/auburnartisan.com/wp-content/uploads/2019/09/acs_2405.jpg?fit=1200%2C810&ssl=1&w=640",
-  "https://i.etsystatic.com/51185024/r/il/92c3b2/6636964893/il_fullxfull.6636964893_tnff.jpg",
-  "https://img.indiahandmade.com/catalog/product/cache/dee0bc41489afb86ae85561eae1bc64e/f/r/freepik__assistant__29161.png",
-  "https://i.etsystatic.com/12438065/r/il/c98e27/3824213017/il_570xN.3824213017_6419.jpg",
-  "https://www.brooklyncraftcompany.com/cdn/shop/products/niroma3.jpg?v=1528232334&width=1024",
-  "https://www.zwende.com/cdn/shop/files/Personalized-Handmade-Quilling-Floral-Theme-Framed-Name-Plate-3.jpg?v=1739535767&width=1080"
-],
+  "Handmade Decoration": [
+    "https://beadsjoycrafts.com/cdn/shop/files/multicolor-paper-lampshade-loktapaper_a82f364e-d57d-4325-b3a0-82ffdaa8fb6e_512x512.png?v=1747515903",
+    "https://lornaandlila.com.au/cdn/shop/products/image_83b2ff0a-6b5c-4c96-8c97-5cc0808c2186_2400x2400.jpg?v=1635131792",
+    "https://i.etsystatic.com/22438978/c/2250/2250/0/230/il/22dc27/3181165547/il_800x800.3181165547_40a2.jpg",
+    "https://i.pinimg.com/736x/2f/fd/65/2ffd652101af814b851f3a214604e574.jpg",
+    "https://i0.wp.com/auburnartisan.com/wp-content/uploads/2019/09/acs_2405.jpg?fit=1200%2C810&ssl=1&w=640",
+    "https://i.etsystatic.com/51185024/r/il/92c3b2/6636964893/il_fullxfull.6636964893_tnff.jpg",
+    "https://img.indiahandmade.com/catalog/product/cache/dee0bc41489afb86ae85561eae1bc64e/f/r/freepik__assistant__29161.png",
+    "https://i.etsystatic.com/12438065/r/il/c98e27/3824213017/il_570xN.3824213017_6419.jpg",
+    "https://www.brooklyncraftcompany.com/cdn/shop/products/niroma3.jpg?v=1528232334&width=1024",
+    "https://www.zwende.com/cdn/shop/files/Personalized-Handmade-Quilling-Floral-Theme-Framed-Name-Plate-3.jpg?v=1739535767&width=1080"
+  ]
 };
+
 
 function Products() {
   const [selected, setSelected] = useState("All");
+  const [search, setSearch] = useState("");
 
+<<<<<<< HEAD
   const [dbProducts, setDbProducts] = useState([]);
   const [editProduct, setEditProduct] = useState(null);
 
@@ -361,16 +369,60 @@ const filtered =
       : allProducts.filter(
         (product) => product.category === selected
       );
+=======
+  const {
+    addToCart,
+    addToWishlist,
+    isInWishlist
+  } = useShop();
+
+  const products = Object.entries(data).flatMap(
+    ([category, items]) =>
+      items.map((item, index) => ({
+        id: `${category}-${index}`,
+        name: item[0],
+        price: item[1],
+        category,
+        image: imageCollections[category]?.[index] || ""
+      }))
+  );
+
+  const filtered = products.filter((product) => {
+    const categoryMatch =
+      selected === "All" || product.category === selected;
+
+    const searchMatch =
+      product.name.toLowerCase().includes(search.toLowerCase()) ||
+      product.category.toLowerCase().includes(search.toLowerCase());
+
+    return categoryMatch && searchMatch;
+  });
+>>>>>>> 84fe8bab3ab3d1dd06ad2bb8fd6567221900447d
 
   return (
     <div className="products-page">
+
       <div className="products-heading">
         <h1>Our Handmade Products</h1>
         <p>Beautiful Gifts Made With Love ❤️</p>
       </div>
 
       <div className="container">
+
+        {/* SEARCH BAR */}
+        <div className="product-search">
+          <input
+            type="text"
+            placeholder="Search gifts, chocolates, teddy bears..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+          <span>🔍</span>
+        </div>
+
+        {/* CATEGORY BUTTONS */}
         <div className="category-buttons">
+
           <button
             className={selected === "All" ? "category-btn active" : "category-btn"}
             onClick={() => setSelected("All")}
@@ -381,19 +433,26 @@ const filtered =
           {categories.map((category) => (
             <button
               key={category}
-              className={selected === category ? "category-btn active" : "category-btn"}
+              className={
+                selected === category
+                  ? "category-btn active"
+                  : "category-btn"
+              }
               onClick={() => setSelected(category)}
             >
               {category}
             </button>
           ))}
+
         </div>
 
         <p className="product-count">
           Showing {filtered.length} Products
         </p>
 
+        {/* PRODUCT CARDS */}
         <div className="row g-4">
+<<<<<<< HEAD
           {filtered.filter((product) => product && product.name).map((product) => (
               <div className="col-lg-3 col-md-4 col-sm-6" key={product.id}>
               <div className="product-card">
@@ -514,11 +573,95 @@ const filtered =
 )}
 
                 </div>
+=======
+
+          {filtered.length > 0 ? (
+            filtered.map((product) => (
+
+              <div
+                className="col-lg-3 col-md-4 col-sm-6"
+                key={product.id}
+              >
+
+                <div className="product-card">
+
+                  <div className="product-img-box">
+
+                    <img
+                      src={
+                        product.image ||
+                        "https://placehold.co/600x700?text=Gift+Image"
+                      }
+                      alt={product.name}
+                      className="product-img"
+                      onError={(e) => {
+                        e.currentTarget.onerror = null;
+                        e.currentTarget.src =
+                          "https://placehold.co/600x700?text=Gift+Image";
+                      }}
+                    />
+
+                    {/* WISHLIST BUTTON */}
+                    <button
+                      className={
+                        isInWishlist(product.id)
+                          ? "product-heart active"
+                          : "product-heart"
+                      }
+                      onClick={() => addToWishlist(product)}
+                      title="Add to Wishlist"
+                    >
+                      {isInWishlist(product.id) ? "♥" : "♡"}
+                    </button>
+
+                  </div>
+
+                  <div className="product-info">
+
+                    <span className="product-category">
+                      {product.category}
+                    </span>
+
+                    <h5>{product.name}</h5>
+
+                    <h4>₹{product.price}</h4>
+
+                    {/* ADD TO CART */}
+                    <button
+                      className="buy-btn"
+                      onClick={() => addToCart(product)}
+                    >
+                      🛒 Add to Cart
+                    </button>
+
+                  </div>
+
+                </div>
+
+>>>>>>> 84fe8bab3ab3d1dd06ad2bb8fd6567221900447d
               </div>
+
+            ))
+          ) : (
+            <div className="no-products">
+              <h3>No Products Found!</h3>
+              <p>Try searching with another product name.</p>
+              <button
+                className="category-btn"
+                onClick={() => {
+                  setSearch("");
+                  setSelected("All");
+                }}
+              >
+                Show All Products
+              </button>
             </div>
-          ))}
+          )}
+
         </div>
+
       </div>
+
     </div>
   );
 }

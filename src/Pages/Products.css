@@ -207,6 +207,7 @@
   }
 }
 
+<<<<<<< HEAD
 .delete-btn {
   background-color: #dc3545;
   color: white;
@@ -253,3 +254,66 @@
   margin: 5px 3px;
   cursor: pointer;
 }
+=======
+/* PRODUCT SEARCH */
+.product-search {
+  max-width: 550px;
+  margin: 0 auto 30px;
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 2px solid #f2c5da;
+  border-radius: 30px;
+  padding: 5px 18px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+}
+
+.product-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+  padding: 12px;
+  font-size: 15px;
+  background: transparent;
+}
+
+.product-search span {
+  font-size: 20px;
+}
+
+/* WISHLIST HEART */
+.product-img-box {
+  position: relative;
+}
+
+.product-heart {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: white;
+  color: #b83280;
+  font-size: 25px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.product-heart.active {
+  color: #e6005c;
+}
+
+/* NO PRODUCTS */
+.no-products {
+  width: 100%;
+  text-align: center;
+  padding: 45px 15px;
+  color: #753451;
+}
+
+.no-products h3 {
+  font-weight: 700;
+}
+>>>>>>> 84fe8bab3ab3d1dd06ad2bb8fd6567221900447d
