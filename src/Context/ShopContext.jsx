@@ -43,7 +43,33 @@ export function ShopProvider({ children }) {
   }, [wishlist]);
 
   // ADD TO CART
-  const addToCart = (product) => {
+  
+const addToCart = async (product) => {
+  try {
+    const response = await fetch(
+      "http://localhost/rk-gift-shop-backend/add_to_cart.php",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          product_id: String(product.id),
+          product_name: product.name,
+          price: Number(product.price),
+          image: product.image || "",
+          quantity: 1
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || result.status !== "success") {
+      alert(result.message || "Product database mein save nahi hua!");
+      return;
+    }
+
     setCart((previous) => {
       const existing = previous.find(
         (item) => item.id === product.id
@@ -60,28 +86,100 @@ export function ShopProvider({ children }) {
       return [...previous, { ...product, quantity: 1 }];
     });
 
-    alert("Product added to Cart! ❤️");
-  };
+    alert("Product Cart aur Database dono mein add ho gaya! ❤️");
+
+  } catch (error) {
+    console.error("Cart API Error:", error);
+    alert("Backend se connection nahi ho paya!");
+  }
+};
+
 
   // REMOVE FROM CART
-  const removeFromCart = (id) => {
+    
+const removeFromCart = async (id) => {
+  try {
+    const response = await fetch(
+      "http://localhost/rk-gift-shop-backend/remove_from_cart.php",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          product_id: String(id)
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || result.status !== "success") {
+      alert(result.message || "Product remove nahi hua!");
+      return;
+    }
+
     setCart((previous) =>
       previous.filter((item) => item.id !== id)
     );
-  };
+
+    alert("Product Cart aur Database dono se remove ho gaya!");
+
+  } catch (error) {
+    console.error("Remove Cart Error:", error);
+    alert("Backend connection error!");
+  }
+};
+
 
   // UPDATE CART QUANTITY
-  const updateQuantity = (id, amount) => {
-    setCart((previous) =>
-      previous
-        .map((item) =>
-          item.id === id
-            ? { ...item, quantity: item.quantity + amount }
-            : item
-        )
-        .filter((item) => item.quantity > 0)
+  
+const updateQuantity = async (id, amount) => {
+  const item = cart.find((p) => p.id === id);
+
+  if (!item) return;
+
+  const newQuantity = item.quantity + amount;
+
+  if (newQuantity <= 0) {
+    removeFromCart(id);
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      "http://localhost/rk-gift-shop-backend/update_cart_quantity.php",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          product_id: String(id),
+          quantity: newQuantity
+        })
+      }
     );
-  };
+
+    const result = await response.json();
+
+    if (!response.ok || result.status !== "success") {
+      alert(result.message || "Quantity update nahi hui!");
+      return;
+    }
+
+    setCart((previous) =>
+      previous.map((p) =>
+        p.id === id ? { ...p, quantity: newQuantity } : p
+      )
+    );
+
+  } catch (error) {
+    console.error("Quantity Update Error:", error);
+    alert("Backend connection error!");
+  }
+};
+
 
   // ADD TO WISHLIST
   const addToWishlist = (product) => {
