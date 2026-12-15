@@ -314,17 +314,15 @@ body {
     font-size: 19px;
   }
 
-  .rk-nav {
-    min-height: 48px;
-    justify-content: flex-start;
-    gap: 3px;
-    padding: 5px;
-  }
+  /* HIDE DESKTOP NAVBAR ON MOBILE */
+.rk-nav {
+  display: none;
+}
 
-  .rk-nav a {
-    font-size: 12px;
-    padding: 8px 10px;
-  }
+/* SHOW HAMBURGER ON MOBILE */
+.rk-menu-btn {
+  display: block;
+}
 }
 
 /* SMALL MOBILE */
@@ -391,4 +389,15 @@ body {
   color: #b47a36;
   font-weight: 800;
   font-style: normal;
+}
+
+/* MOBILE AND TABLET MENU */
+@media (max-width: 1000px) {
+  .rk-nav {
+    display: none !important;
+  }
+
+  .rk-menu-btn {
+    display: block;
+  }
 }
