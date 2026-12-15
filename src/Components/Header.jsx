@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useShop } from "../Context/ShopContext";
 import "./Header.css";
 
@@ -7,6 +7,17 @@ function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [search, setSearch] = useState("");
   const navigate = useNavigate();
+  const location = useLocation();
+
+const handleMenuClick = (path) => {
+  if (location.pathname === path) {
+    window.scrollTo({
+      top: 0,
+      left: 0,
+      behavior: "smooth",
+    });
+  }
+};
 
   const { cartCount, wishlistCount } = useShop();
 
@@ -70,13 +81,34 @@ function Header() {
       </div>
 
       <nav className="rk-nav">
-        <Link to="/" onClick={closeMenu}>Home</Link>
-        <Link to="/about" onClick={closeMenu}>About</Link>
-        <Link to="/products" onClick={closeMenu}>Products</Link>
-        <Link to="/services" onClick={closeMenu}>Services</Link>
-        <Link to="/gallery" onClick={closeMenu}>Gallery</Link>
-        <Link to="/faqs" onClick={closeMenu}>FAQs</Link>
-        <Link to="/contact" onClick={closeMenu}>Contact Us</Link>
+        <Link to="/" onClick={() => {
+        closeMenu();
+        handleMenuClick("/");
+        }}>Home</Link>
+        <Link to="/about" onClick={() => {
+        closeMenu();
+        handleMenuClick("/about");
+        }}>About</Link>
+       <Link to="/products" onClick={() => {
+       closeMenu();
+       handleMenuClick("/products");
+       }}>Products</Link>
+       <Link to="/services" onClick={() => {
+       closeMenu();
+       handleMenuClick("/services");
+       }}>Services</Link>
+       <Link to="/gallery" onClick={() => {
+       closeMenu();
+       handleMenuClick("/gallery");
+       }}>Gallery</Link>
+       <Link to="/faqs" onClick={() => {
+       closeMenu();
+       handleMenuClick("/faqs");
+       }}>FAQs</Link>
+       <Link to="/contact" onClick={() => {
+       closeMenu();
+       handleMenuClick("/contact");
+       }}>Contact Us</Link>
       </nav>
 
       {/* SIDE MENU */}
